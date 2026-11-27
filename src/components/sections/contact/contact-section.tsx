@@ -22,6 +22,11 @@ export function ContactSection({ email, socials }: ContactSectionProps) {
       <Container>
         <Reveal>
           <div className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card px-6 py-16 text-center backdrop-blur-xl sm:px-12 sm:py-24">
+            <div aria-hidden className="border-beam" />
+            <div
+              aria-hidden
+              className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,black,transparent_80%)]"
+            />
             <div
               aria-hidden
               className="absolute -top-40 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-gradient-to-br from-accent/30 via-accent-2/20 to-transparent blur-3xl"

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import { SECTION_IDS } from "@/config/navigation";
 import { SocialIcon } from "@/components/icons/social-icon";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -6,6 +6,8 @@ import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { withBasePath } from "@/lib/paths";
 import type { Profile, SocialLink, Stat } from "@/types/resume";
+import { AnimatedName } from "./animated-name";
+import { CountUp } from "./count-up";
 import { RoleRotator } from "./role-rotator";
 
 interface HeroSectionProps {
@@ -44,12 +46,13 @@ export function HeroSection({ profile, socials, stats }: HeroSectionProps) {
           </Reveal>
         )}
 
-        <Reveal delay={0.1}>
+        <Reveal delay={0.05}>
           <p className="mb-3 font-mono text-sm text-subtle">Hello, I&apos;m</p>
-          <h1 className="text-[clamp(3rem,11vw,7.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
-            {name}
-          </h1>
         </Reveal>
+        <AnimatedName
+          name={name}
+          className="text-[clamp(3rem,11vw,7.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
+        />
 
         <Reveal delay={0.2}>
           <p className="mt-4 text-[clamp(1.75rem,5vw,3.5rem)] leading-tight tracking-tight text-muted">
@@ -107,11 +110,11 @@ export function HeroSection({ profile, socials, stats }: HeroSectionProps) {
         {stats.length > 0 && (
           <Reveal delay={0.6}>
             <dl className="mt-16 grid max-w-2xl grid-cols-3 divide-x divide-border rounded-3xl border border-border bg-card backdrop-blur-xl">
-              {stats.map((stat) => (
+              {stats.map((stat, index) => (
                 <div key={stat.label} className="flex flex-col gap-1 p-4 sm:p-6">
                   <dt className="text-xs text-subtle sm:text-sm">{stat.label}</dt>
                   <dd className="order-first text-2xl font-semibold tracking-tight sm:text-4xl">
-                    {stat.value}
+                    <CountUp value={stat.value} delay={0.7 + index * 0.08} />
                   </dd>
                 </div>
               ))}
@@ -123,9 +126,12 @@ export function HeroSection({ profile, socials, stats }: HeroSectionProps) {
       <a
         href={`#${SECTION_IDS.about}`}
         aria-label="Scroll to about section"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-subtle transition-colors hover:text-fg sm:block"
+        className="group absolute bottom-8 left-1/2 hidden -translate-x-1/2 sm:block"
       >
-        <ArrowDown className="size-5 animate-bounce" />
+        {/* A tiny "mouse" whose wheel-dot drifts down: reads as "scroll" without bouncing. */}
+        <span className="flex h-9 w-5.5 justify-center rounded-full border border-fg/20 pt-2 transition-colors duration-200 group-hover:border-fg/40">
+          <span className="block h-1.5 w-0.5 animate-scroll-hint rounded-full bg-fg/60" />
+        </span>
       </a>
     </section>
   );

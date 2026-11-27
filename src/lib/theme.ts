@@ -23,6 +23,45 @@ export function setTheme(theme: Theme): void {
   listeners.forEach((listener) => listener());
 }
 
+/**
+ * Switches theme with a circular reveal growing from `origin` (usually the
+ * toggle's center). Falls back to an instant switch when View Transitions are
+ * unsupported or the visitor prefers reduced motion.
+ */
+export function setThemeWithReveal(theme: Theme, origin: { x: number; y: number }): void {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || prefersReducedMotion) {
+    setTheme(theme);
+    return;
+  }
+
+  const transition = document.startViewTransition(() => setTheme(theme));
+  const radius = Math.hypot(
+    Math.max(origin.x, window.innerWidth - origin.x),
+    Math.max(origin.y, window.innerHeight - origin.y),
+  );
+
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${origin.x}px ${origin.y}px)`,
+            `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
+          ],
+        },
+        {
+          duration: 550,
+          easing: "cubic-bezier(0.77, 0, 0.175, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+    })
+    .catch(() => {
+      // Transition skipped (e.g. tab hidden); the theme is already applied.
+    });
+}
+
 export function subscribeToTheme(listener: () => void): () => void {
   listeners.add(listener);
   return () => listeners.delete(listener);

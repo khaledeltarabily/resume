@@ -34,7 +34,8 @@ export function Section({
     >
       <Container>
         <Reveal className="mb-12 max-w-2xl sm:mb-16">
-          <p className="mb-4 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+          <p className="mb-4 flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-accent uppercase">
+            <span aria-hidden className="h-px w-8 bg-gradient-to-r from-accent to-transparent" />
             {eyebrow}
           </p>
           <h2
