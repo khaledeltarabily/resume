@@ -1,40 +1,47 @@
 import { cn } from "@/lib/utils";
 
-const BASE_DELAY_MS = 150;
-const LETTER_STEP_MS = 32;
-const WORD_GAP_MS = 60;
+const BASE_DELAY_MS = 120;
+/** Non-uniform steps read as natural; a fixed step reads as mechanical. */
+const WORD_DELAYS_MS = [0, 90, 200, 290, 370];
 
 /**
- * The hero name, letters rising out of a per-word mask. Pure CSS keyframes on
- * `transform`/`opacity`, so it runs on the compositor even while the page is
- * still hydrating. Seen once per visit, so it can afford a little delight.
+ * The hero heading, each word rising out of its own mask. Word-level (not
+ * letter-level) so the highlighted word keeps one continuous gradient. Pure CSS
+ * keyframes on `transform`/`opacity`: it runs on the compositor even while
+ * the page is still hydrating. Seen once per visit, so it can afford delight.
  */
-export function AnimatedName({ name, className }: { name: string; className?: string }) {
-  const words = name.split(/\s+/).filter(Boolean);
-  let letterIndex = 0;
+export function AnimatedHeading({
+  text,
+  highlight,
+  className,
+}: {
+  text: string;
+  /** Word drawn with the platform gradient. */
+  highlight?: string;
+  className?: string;
+}) {
+  const words = text.split(/\s+/).filter(Boolean);
 
   return (
     <h1 className={className}>
-      <span className="sr-only">{name}</span>
-      <span aria-hidden className="flex flex-wrap gap-x-[0.25em]">
-        {words.map((word, wordIndex) => (
+      <span className="sr-only">{text}</span>
+      <span aria-hidden className="flex flex-wrap gap-x-[0.24em]">
+        {words.map((word, index) => (
           // pb/-mb keeps descenders inside the mask without changing layout.
-          <span key={`${word}-${wordIndex}`} className="-mb-[0.12em] inline-flex overflow-hidden pb-[0.12em]">
-            {[...word].map((letter, i) => {
-              const delay = BASE_DELAY_MS + letterIndex++ * LETTER_STEP_MS + wordIndex * WORD_GAP_MS;
-              return (
-                <span
-                  key={i}
-                  className={cn(
-                    "inline-block origin-bottom-left animate-rise",
-                    "bg-gradient-to-b from-fg from-40% to-fg/60 bg-clip-text text-transparent",
-                  )}
-                  style={{ animationDelay: `${delay}ms` }}
-                >
-                  {letter}
-                </span>
-              );
-            })}
+          <span key={`${word}-${index}`} className="-mb-[0.14em] inline-flex overflow-hidden pb-[0.14em]">
+            <span
+              className={cn(
+                "inline-block origin-bottom-left animate-rise",
+                word === highlight
+                  ? "text-gradient"
+                  : "bg-gradient-to-b from-fg from-40% to-fg/65 bg-clip-text text-transparent",
+              )}
+              style={{
+                animationDelay: `${BASE_DELAY_MS + (WORD_DELAYS_MS[index] ?? index * 90)}ms`,
+              }}
+            >
+              {word}
+            </span>
           </span>
         ))}
       </span>
