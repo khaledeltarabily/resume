@@ -1,49 +1,50 @@
 import { ArrowUpRight } from "lucide-react";
 import { SECTION_IDS } from "@/config/navigation";
-import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
-import { TagList } from "@/components/ui/tag";
+import { PlatformTagList, TagList } from "@/components/ui/tag";
 import { formatDuration, formatPeriod } from "@/lib/date";
-import { Timeline } from "./timeline";
 import type { Experience } from "@/types/resume";
+import { Timeline, TimelineItem } from "./timeline";
 
 export function ExperienceSection({ items }: { items: readonly Experience[] }) {
   return (
     <Section
       id={SECTION_IDS.experience}
-      eyebrow="02 · Experience"
-      title="Where I've"
-      accent="worked"
-      description="A timeline of the teams I've joined and the impact I've made along the way."
+      eyebrow="04 · Experience"
+      title="Eight years,"
+      accent="shipped to stores"
+      description="From first apps to leading mobile teams: the roles, the platforms and the impact along the way."
     >
       <Timeline className="space-y-8 sm:space-y-10">
         {items.map((item, index) => (
-          <Reveal as="li" key={`${item.company}-${item.start}`} delay={index * 0.05} className="relative pl-10">
-            <TimelineDot isCurrent={!item.end} />
+          <TimelineItem
+            key={`${item.company}-${item.start}`}
+            label={item.start.slice(0, 4)}
+            isCurrent={!item.end}
+            delay={Math.min(index, 2) * 0.05}
+          >
             <ExperienceCard item={item} />
-          </Reveal>
+          </TimelineItem>
         ))}
       </Timeline>
     </Section>
   );
 }
 
-function TimelineDot({ isCurrent }: { isCurrent: boolean }) {
-  return (
-    <span aria-hidden className="absolute top-7 left-0 grid size-[15px] place-items-center">
-      {isCurrent && <span className="absolute size-full animate-ping rounded-full bg-accent/50" />}
-      <span className="relative size-[15px] rounded-full border-2 border-accent bg-bg shadow-[0_0_0_4px_var(--bg),0_0_16px_-2px_var(--accent)]" />
-    </span>
-  );
-}
-
 function ExperienceCard({ item }: { item: Experience }) {
   return (
     <SpotlightCard className="p-6 sm:p-8">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div>
-          <h3 className="text-xl font-medium">{item.role}</h3>
+          <h3 className="flex flex-wrap items-center gap-2.5 text-xl font-semibold tracking-tight">
+            {item.role}
+            {!item.end && (
+              <span className="rounded-full border border-android/30 bg-android/10 px-2 py-0.5 font-mono text-[0.65rem] font-normal text-android">
+                Now
+              </span>
+            )}
+          </h3>
           <p className="mt-1 text-muted">
             {item.companyUrl ? (
               <a
@@ -53,7 +54,7 @@ function ExperienceCard({ item }: { item: Experience }) {
                 className="group inline-flex items-center gap-1 text-fg transition-colors hover:text-accent"
               >
                 {item.company}
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             ) : (
               <span className="text-fg">{item.company}</span>
@@ -66,6 +67,8 @@ function ExperienceCard({ item }: { item: Experience }) {
           <span className="block sm:mt-1">{formatDuration(item.start, item.end)}</span>
         </p>
       </div>
+
+      {item.platforms && <PlatformTagList platforms={item.platforms} className="mt-5" />}
 
       {item.summary && <p className="mt-5 text-pretty text-muted">{item.summary}</p>}
 

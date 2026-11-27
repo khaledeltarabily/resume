@@ -9,7 +9,7 @@ export function Footer({ name }: { name: string }) {
     <footer className="border-t border-border py-10">
       <Container className="flex flex-col items-center justify-between gap-4 text-sm text-subtle sm:flex-row">
         <p>
-          © {year} {name}. Built with Next.js &amp; TypeScript.
+          © {year} {name}. Crafted with the same care as my apps.
         </p>
         <a
           href={`#${SECTION_IDS.home}`}
