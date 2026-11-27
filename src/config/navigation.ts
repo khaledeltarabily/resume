@@ -5,9 +5,9 @@
 export const SECTION_IDS = {
   home: "home",
   about: "about",
+  stack: "stack",
+  projects: "work",
   experience: "experience",
-  projects: "projects",
-  skills: "skills",
   education: "education",
   contact: "contact",
 } as const;
@@ -21,9 +21,8 @@ export interface NavItem {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { id: SECTION_IDS.about, label: "About" },
+  { id: SECTION_IDS.stack, label: "Stack" },
+  { id: SECTION_IDS.projects, label: "Work" },
   { id: SECTION_IDS.experience, label: "Experience" },
-  { id: SECTION_IDS.projects, label: "Projects" },
-  { id: SECTION_IDS.skills, label: "Skills" },
-  { id: SECTION_IDS.education, label: "Education" },
   { id: SECTION_IDS.contact, label: "Contact" },
 ];

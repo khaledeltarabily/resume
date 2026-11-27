@@ -7,12 +7,17 @@
 /** Month precision date in `YYYY-MM` format, e.g. `2023-04`. */
 export type YearMonth = `${number}-${number}`;
 
+/** The three platforms everything on the site is tagged with. */
+export type Platform = "ios" | "android" | "flutter";
+
 export type SocialPlatform =
   | "github"
   | "linkedin"
   | "x"
   | "email"
-  | "website";
+  | "website"
+  | "appstore"
+  | "playstore";
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -27,10 +32,14 @@ export interface Availability {
 
 export interface Profile {
   name: string;
-  /** Short headline shown under the name. */
+  /** Main hero heading, e.g. "Senior Mobile Developer". */
+  title: string;
+  /** Word inside `title` drawn with the platform gradient. */
+  titleHighlight?: string;
+  /** Short line under the heading. */
+  tagline: string;
+  /** One-sentence pitch. Also used as the SEO description. */
   headline: string;
-  /** Rotating words in the hero, e.g. "Frontend Engineer". */
-  roles: readonly string[];
   /** One or more paragraphs for the "About" section. */
   bio: readonly string[];
   location: string;
@@ -61,25 +70,100 @@ export interface Experience {
   summary?: string;
   achievements: readonly string[];
   stack: readonly string[];
+  /** Platforms you shipped on in this role; shown as colored tags. */
+  platforms?: readonly Platform[];
 }
 
-export interface ProjectLinks {
-  live?: string;
+/* ---------- Tech stack (bento grid) ---------- */
+
+export type StackCategoryId = Platform | "tooling";
+
+export interface CodeSnippet {
+  /** Shown in the code window's title bar, e.g. "FeedView.swift". */
+  filename: string;
+  language: "swift" | "kotlin" | "dart";
+  code: string;
+}
+
+export interface StackCategory {
+  id: StackCategoryId;
+  title: string;
+  /** Languages line under the title, e.g. "Swift · Objective-C". */
+  languages: string;
+  summary: string;
+  skills: readonly string[];
+  /** A few lines of idiomatic code shown on the card. */
+  snippet?: CodeSnippet;
+  /** Stages for the animated pipeline on the tooling card. */
+  pipeline?: readonly string[];
+}
+
+/* ---------- Mobile projects (interactive showcase) ---------- */
+
+export interface StoreLinks {
+  appStore?: string;
+  playStore?: string;
+  website?: string;
   source?: string;
 }
 
-export interface Project {
-  title: string;
-  description: string;
-  stack: readonly string[];
-  links: ProjectLinks;
-  year: number;
-  featured?: boolean;
+export interface ProjectMetric {
+  value: string;
+  label: string;
 }
 
-export interface SkillGroup {
-  title: string;
-  skills: readonly string[];
+export interface ProjectMedia {
+  /**
+   * Screenshots inside `/public`, e.g. `/projects/rita/01.png`.
+   * Portrait phone ratio (≈ 9 : 19.5, e.g. 1179 × 2556) fits the frame exactly.
+   * The first one is the "cover" shown in the hero and the showcase.
+   */
+  screenshots: readonly string[];
+  /** Optional muted, looping preview video inside `/public` (`.mp4`, portrait). */
+  video?: string;
+  /** App icon inside `/public` (square, ≥ 256 px). Falls back to a monogram. */
+  icon?: string;
+}
+
+export interface LocalizedName {
+  text: string;
+  /** BCP-47 language tag, e.g. "ar". */
+  lang: string;
+  dir?: "ltr" | "rtl";
+}
+
+export interface MobileProject {
+  /** Unique, URL-safe id. Also the folder name under `public/projects/`. */
+  slug: string;
+  name: string;
+  /** The app's name in another script, shown next to `name`. */
+  localizedName?: LocalizedName;
+  /** One line shown under the name. */
+  tagline: string;
+  description: string;
+  category: string;
+  year: number;
+  /** Your role on the project, e.g. "Lead iOS Engineer". */
+  role?: string;
+  platforms: readonly Platform[];
+  stack: readonly string[];
+  links: StoreLinks;
+  /** Headline numbers, e.g. `{ value: "4.8★", label: "App Store rating" }`. */
+  metrics: readonly ProjectMetric[];
+  /** What the app does, in product terms. */
+  features: readonly string[];
+  /** What was hard and how you solved it, in engineering terms. */
+  highlights: readonly string[];
+  media: ProjectMedia;
+  /** The app's brand color (any CSS color). Tints the glow and placeholder screen. */
+  brandColor: string;
+  /** Shown in the hero phone. */
+  featured?: boolean;
+  /**
+   * Drafts are visible while you run `npm run dev` and hidden from production
+   * builds, so template projects never reach the live site by accident.
+   */
+  draft?: boolean;
 }
 
 export interface Education {
@@ -102,9 +186,9 @@ export interface Resume {
   socials: readonly SocialLink[];
   stats: readonly Stat[];
   highlights: readonly Highlight[];
+  stack: readonly StackCategory[];
+  projects: readonly MobileProject[];
   experience: readonly Experience[];
-  projects: readonly Project[];
-  skills: readonly SkillGroup[];
   education: readonly Education[];
   certifications: readonly Certification[];
 }

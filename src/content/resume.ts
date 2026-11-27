@@ -1,192 +1,223 @@
 import type { Resume } from "@/types/resume";
+import { projects } from "./projects";
 
 /**
  * ✏️  Single source of truth for everything on the site.
  *
- * Replace the placeholder values below with your own details — no component
- * needs to change. Sections hide themselves when their list is empty.
+ * Projects live in `./projects.ts` (they carry screenshots, metrics and
+ * highlights, so they get their own file); everything else is here.
+ * Search for "TODO" to find every placeholder that still needs your details.
+ * Sections hide themselves when their list is empty.
  */
 export const resume = {
   profile: {
     name: "Khalid Eltarabeely",
+    title: "Senior Mobile Developer",
+    titleHighlight: "Mobile",
+    tagline: "8+ years building native & cross-platform experiences.",
     headline:
-      "I design and build fast, accessible and delightful web experiences.",
-    roles: [
-      "Frontend Engineer",
-      "React Developer",
-      "TypeScript Enthusiast",
-      "UI Craftsman",
-    ],
+      "I build fast, fluid apps for iOS and Android — natively in Swift and Kotlin, and cross-platform with Flutter — from first prototype to App Store and Google Play release.",
     bio: [
-      "I'm a frontend engineer who loves turning complex problems into simple, beautiful and intuitive interfaces. I care deeply about performance, accessibility and the small details that make a product feel polished.",
-      "Over the past few years I've shipped products used by thousands of people, collaborated closely with designers and backend teams, and helped teams adopt clean architecture and strong typing to move faster with confidence.",
+      // TODO: make these yours
+      "I'm a senior mobile developer who has spent the last eight years shipping apps people open every day. I work natively on iOS and Android, and reach for Flutter when one codebase is the smarter bet — the goal is always an app that feels at home on the device in your hand.",
+      "I care about the details users feel but rarely notice: launch time, scrolling that never drops a frame, gestures that respond instantly, and releases that go out without drama. I've led mobile teams, set up CI/CD and release trains, and mentored engineers along the way.",
     ],
-    location: "Cairo, Egypt",
-    email: "you@example.com",
+    location: "Cairo, Egypt", // TODO
+    email: "you@example.com", // TODO: your email (used by the copy button and mailto links)
     availability: {
       isAvailable: true,
-      label: "Open to new opportunities",
+      label: "Open to senior mobile roles",
     },
-    // cvPath: "/cv.pdf",
+    // cvPath: "/cv.pdf", // TODO: put your CV at public/cv.pdf and uncomment
   },
 
   socials: [
-    { platform: "github", label: "GitHub", url: "https://github.com/your-username" },
-    { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/your-username" },
-    { platform: "x", label: "X", url: "https://x.com/your-username" },
+    { platform: "github", label: "GitHub", url: "https://github.com/your-username" }, // TODO
+    { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/your-username" }, // TODO
+    { platform: "appstore", label: "App Store", url: "https://apps.apple.com/developer/id000000000" }, // TODO: your App Store developer page
+    { platform: "playstore", label: "Google Play", url: "https://play.google.com/store/apps/dev?id=0000000000000000000" }, // TODO: your Play Console developer page
   ],
 
   stats: [
-    { value: "4+", label: "Years of experience" },
-    { value: "30+", label: "Projects shipped" },
-    { value: "12", label: "Happy clients" },
+    { value: "8+", label: "Years building apps" },
+    { value: "20+", label: "Apps shipped" }, // TODO
+    { value: "3", label: "Platforms, one craft" },
   ],
 
   highlights: [
     {
-      title: "Clean architecture",
-      description:
-        "Scalable, well-typed codebases with clear boundaries that teams enjoy working in.",
+      title: "Native craft",
+      description: "SwiftUI and Jetpack Compose apps that follow each platform's conventions instead of fighting them.",
     },
     {
-      title: "Performance first",
-      description:
-        "Core Web Vitals, bundle budgets and rendering strategies that keep apps snappy.",
+      title: "Cross-platform pragmatism",
+      description: "Flutter when one codebase wins — with platform channels for the parts that must stay native.",
     },
     {
-      title: "Pixel-perfect UI",
-      description:
-        "Close collaboration with designers to ship interfaces that feel crafted, not assembled.",
+      title: "Performance at 120fps",
+      description: "Profiling with Instruments and Android Studio until launch, scrolling and animations feel instant.",
     },
     {
-      title: "Accessibility",
-      description:
-        "Semantic markup, keyboard support and WCAG-aware components by default.",
+      title: "Release engineering",
+      description: "CI/CD, automated testing, feature flags and staged rollouts that make shipping weekly boring.",
     },
   ],
 
+  stack: [
+    {
+      id: "ios",
+      title: "Native iOS",
+      languages: "Swift · Objective-C",
+      summary: "Modern SwiftUI with UIKit where it counts, structured concurrency, and apps that feel like Apple built them.",
+      skills: ["Swift", "SwiftUI", "UIKit", "Combine", "async/await", "Core Data", "SwiftData", "WidgetKit", "XCTest", "Objective-C"],
+      snippet: {
+        filename: "FeedView.swift",
+        language: "swift",
+        code: `struct FeedView: View {
+  @State private var model = FeedModel()
+
+  var body: some View {
+    List(model.items) { ItemRow(item: $0) }
+      .refreshable { await model.reload() }
+      .task { await model.load() }
+  }
+}`,
+      },
+    },
+    {
+      id: "android",
+      title: "Native Android",
+      languages: "Kotlin · Java",
+      summary: "Compose-first UI, coroutines and Flow, and modular architecture that scales with the team.",
+      skills: ["Kotlin", "Jetpack Compose", "Coroutines", "Flow", "Hilt", "Room", "WorkManager", "Retrofit", "Espresso", "Java"],
+      snippet: {
+        filename: "FeedScreen.kt",
+        language: "kotlin",
+        code: `@Composable
+fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
+  val items by vm.items.collectAsStateWithLifecycle()
+
+  LazyColumn {
+    items(items, key = { it.id }) { ItemRow(it) }
+  }
+}`,
+      },
+    },
+    {
+      id: "flutter",
+      title: "Flutter",
+      languages: "Dart",
+      summary: "One codebase, two stores — with native platform channels when the product needs them.",
+      skills: ["Flutter", "Dart", "Riverpod", "Bloc", "GoRouter", "Platform channels", "Golden tests"],
+      snippet: {
+        filename: "feed_screen.dart",
+        language: "dart",
+        code: `class FeedScreen extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final items = ref.watch(feedProvider);
+    return items.when(
+      data: (list) => FeedList(list),
+      loading: () => const Loader(),
+      error: (e, _) => ErrorView(e),
+    );
+  }
+}`,
+      },
+    },
+    {
+      id: "tooling",
+      title: "Architecture, CI/CD & Tooling",
+      languages: "Ship weekly, sleep well",
+      summary: "Clean, modular architecture and automated pipelines from pull request to staged rollout.",
+      skills: [
+        "Clean Architecture",
+        "MVVM / MVI",
+        "Modularization",
+        "Fastlane",
+        "GitHub Actions",
+        "Bitrise",
+        "Codemagic",
+        "Firebase",
+        "Crashlytics",
+        "Feature flags",
+        "REST / GraphQL",
+      ],
+      pipeline: ["Build", "Test", "Sign", "Ship"],
+    },
+  ],
+
+  projects,
+
+  // TODO: replace with your real roles, newest first. Dates are `YYYY-MM`;
+  // omit `end` for your current position.
   experience: [
     {
-      company: "Acme Corp",
-      companyUrl: "https://example.com",
-      role: "Senior Frontend Engineer",
-      location: "Remote",
-      start: "2023-03",
-      summary:
-        "Leading the frontend of a SaaS analytics platform used by 50k+ monthly users.",
+      company: "Acme Mobile", // TODO
+      companyUrl: "https://example.com", // TODO
+      role: "Senior Mobile Developer", // TODO
+      location: "Remote", // TODO
+      start: "2023-01", // TODO
+      summary: "Leading mobile for a consumer product used by hundreds of thousands of people.", // TODO
       achievements: [
-        "Migrated a legacy SPA to Next.js App Router, cutting LCP by 45%.",
-        "Built a typed design system of 60+ components adopted across 4 teams.",
-        "Mentored 5 engineers and introduced code review and testing guidelines.",
+        "Led a team of 5 across native iOS, native Android and a Flutter companion app.", // TODO
+        "Cut cold-start time by 40% and lifted crash-free sessions to 99.9%.", // TODO
+        "Built a CI/CD release train with Fastlane and staged rollouts, shipping weekly.", // TODO
       ],
-      stack: ["Next.js", "TypeScript", "React Query", "Tailwind CSS", "Storybook"],
+      stack: ["Swift", "SwiftUI", "Kotlin", "Compose", "Flutter", "Fastlane"], // TODO
+      platforms: ["ios", "android", "flutter"],
     },
     {
-      company: "Startup Labs",
-      role: "Frontend Developer",
-      location: "Cairo, Egypt",
-      start: "2021-06",
-      end: "2023-02",
+      company: "Startup Labs", // TODO
+      role: "Flutter Developer", // TODO
+      location: "Cairo, Egypt", // TODO
+      start: "2021-03", // TODO
+      end: "2022-12", // TODO
       achievements: [
-        "Shipped a real-time dashboard with WebSockets and virtualised tables.",
-        "Raised unit test coverage from 20% to 80% with Vitest and Testing Library.",
-        "Reduced bundle size by 35% through code-splitting and dependency audits.",
+        "Rebuilt two separate native apps as one Flutter codebase, halving release effort.", // TODO
+        "Introduced Riverpod, golden tests and a shared design system.", // TODO
       ],
-      stack: ["React", "TypeScript", "Redux Toolkit", "Vite", "Vitest"],
+      stack: ["Flutter", "Dart", "Riverpod", "Firebase"], // TODO
+      platforms: ["flutter"],
     },
     {
-      company: "Freelance",
-      role: "Web Developer",
-      start: "2020-01",
-      end: "2021-05",
+      company: "Agency Co.", // TODO
+      role: "Android Developer", // TODO
+      start: "2019-06", // TODO
+      end: "2021-02", // TODO
       achievements: [
-        "Delivered 15+ responsive marketing sites and e-commerce stores for small businesses.",
-        "Set up CI/CD pipelines and analytics for every client project.",
+        "Shipped 8 client apps to Google Play, migrating Java codebases to Kotlin.", // TODO
+        "Adopted MVVM with Jetpack, Room and WorkManager for offline-first features.", // TODO
       ],
-      stack: ["React", "JavaScript", "SCSS", "Firebase"],
-    },
-  ],
-
-  projects: [
-    {
-      title: "Pulse Analytics",
-      description:
-        "A real-time analytics dashboard with customizable widgets, dark mode and sub-second updates over WebSockets.",
-      stack: ["Next.js", "TypeScript", "D3", "WebSockets"],
-      links: { live: "https://example.com", source: "https://github.com" },
-      year: 2025,
-      featured: true,
+      stack: ["Kotlin", "Java", "Jetpack", "Room", "Retrofit"], // TODO
+      platforms: ["android"],
     },
     {
-      title: "Commerce UI Kit",
-      description:
-        "An accessible, themeable component library powering several storefronts, documented in Storybook.",
-      stack: ["React", "Radix UI", "Tailwind CSS", "Storybook"],
-      links: { source: "https://github.com" },
-      year: 2024,
-      featured: true,
-    },
-    {
-      title: "TaskFlow",
-      description:
-        "Kanban-style project manager with drag & drop, offline support and optimistic updates.",
-      stack: ["React", "Zustand", "IndexedDB"],
-      links: { live: "https://example.com", source: "https://github.com" },
-      year: 2024,
-    },
-    {
-      title: "Weatherly",
-      description:
-        "A beautifully animated weather app with location search and 7-day forecasts.",
-      stack: ["React", "Motion", "OpenWeather API"],
-      links: { live: "https://example.com" },
-      year: 2023,
-    },
-    {
-      title: "DevNotes",
-      description:
-        "Markdown-first note taking for developers with syntax highlighting and full-text search.",
-      stack: ["Next.js", "MDX", "Prisma"],
-      links: { source: "https://github.com" },
-      year: 2023,
-    },
-  ],
-
-  skills: [
-    {
-      title: "Languages",
-      skills: ["TypeScript", "JavaScript", "HTML5", "CSS3", "SQL"],
-    },
-    {
-      title: "Frameworks & Libraries",
-      skills: ["React", "Next.js", "React Query", "Redux Toolkit", "Zustand", "Motion"],
-    },
-    {
-      title: "Styling",
-      skills: ["Tailwind CSS", "CSS Modules", "Sass", "Styled Components"],
-    },
-    {
-      title: "Tooling & Testing",
-      skills: ["Vite", "Webpack", "Vitest", "Jest", "Playwright", "Storybook"],
-    },
-    {
-      title: "Practices",
-      skills: ["Clean Architecture", "Accessibility", "Performance", "CI/CD", "Git"],
+      company: "First Company", // TODO
+      role: "Junior iOS Developer", // TODO
+      start: "2017-09", // TODO
+      end: "2019-05", // TODO
+      achievements: [
+        "Built features in Swift and Objective-C for an app with 4.7★ on the App Store.", // TODO
+        "Wrote the team's first XCTest suites and automated TestFlight builds.", // TODO
+      ],
+      stack: ["Swift", "Objective-C", "UIKit", "Core Data"], // TODO
+      platforms: ["ios"],
     },
   ],
 
   education: [
     {
-      institution: "Cairo University",
-      degree: "B.Sc. in Computer Science",
-      start: 2016,
-      end: 2020,
-      details: "Faculty of Computers and Artificial Intelligence.",
+      institution: "Cairo University", // TODO
+      degree: "B.Sc. in Computer Science", // TODO
+      start: 2013, // TODO
+      end: 2017, // TODO
+      details: "Faculty of Computers and Artificial Intelligence.", // TODO
     },
   ],
 
   certifications: [
-    { name: "Meta Front-End Developer", issuer: "Coursera", year: 2022 },
-    { name: "Advanced React Patterns", issuer: "Frontend Masters", year: 2023 },
+    // TODO: add yours, e.g.
+    // { name: "Associate Android Developer", issuer: "Google", year: 2020, url: "https://…" },
   ],
 } as const satisfies Resume;

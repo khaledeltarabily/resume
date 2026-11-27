@@ -1,0 +1,184 @@
+import type { MobileProject } from "@/types/resume";
+
+/**
+ * ✏️  Your apps, in the order they appear in the showcase.
+ *
+ * Screenshots, icons and preview videos go in `public/projects/<slug>/` and are
+ * referenced from `media` below, e.g. `/projects/rita/01.png`.
+ *
+ * Projects marked `draft: true` show up while you run `npm run dev` (with a
+ * "Draft" badge) and are left out of production builds. Remove the flag once a
+ * template has your real data in it.
+ *
+ * Search this file for "TODO" to find every spot that still needs your input.
+ */
+export const projects = [
+  /* ------------------------------------------------------------------ */
+  /* 1 · Rita — live on the App Store                                   */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "rita",
+    name: "Rita",
+    localizedName: { text: "ريتا", lang: "ar", dir: "rtl" },
+    tagline: "Telehealth for weight-loss journeys, from first consult to follow-up.",
+    description:
+      "Rita connects patients with certified specialists over chat, voice and video, guides intragastric-balloon patients through scheduled follow-up, and turns progress into charts, challenges and rewards.",
+    category: "Health & Fitness",
+    year: 2026, // TODO: confirm the release year
+    // role: "Lead Mobile Developer", // TODO: your role on Rita
+    platforms: ["ios"], // TODO: add "flutter" / "android" if they apply
+    stack: [
+      // TODO: what Rita is built with, e.g. "Swift", "SwiftUI", "WebRTC", "Firebase"
+    ],
+    links: {
+      appStore: "https://apps.apple.com/ie/app/rita-%D8%B1%D9%8A%D8%AA%D8%A7/id6760342575",
+      // playStore: "https://play.google.com/store/apps/details?id=…", // TODO
+    },
+    metrics: [
+      // TODO: two to four headline numbers, for example:
+      // { value: "10k+", label: "Downloads" },
+      // { value: "4.9★", label: "App Store rating" },
+      // { value: "99.9%", label: "Crash-free sessions" },
+    ],
+    features: [
+      "Book online sessions and talk to specialists by chat, voice or video",
+      "Register an intragastric balloon by QR code, activate its warranty and get scheduled follow-ups",
+      "Automatic BMI, weight-progress charts, medical records and session reports",
+      "Treatment packages, weight-loss challenges with rewards, and a points wallet",
+    ],
+    highlights: [
+      // TODO: the engineering story, for example:
+      // "Built real-time voice and video consultations on WebRTC with call recovery on network handoff",
+      // "Full right-to-left Arabic layout with mirrored navigation and bidirectional text",
+      // "QR-based device registration flow with offline-first sync",
+    ],
+    media: {
+      screenshots: [
+        // TODO: drop screenshots in public/projects/rita/ and list them here
+        // "/projects/rita/01.png",
+        // "/projects/rita/02.png",
+      ],
+      // video: "/projects/rita/preview.mp4", // TODO (optional)
+      // icon: "/projects/rita/icon.png",     // TODO (optional)
+    },
+    brandColor: "#14b8a6", // TODO: Rita's brand color
+    featured: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 2 · TEMPLATE — Fintech, native iOS + Android                       */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "fintech-wallet", // TODO
+    name: "Ledger Wallet", // TODO: app name
+    tagline: "Banking and payments with instant transfers and biometric security.", // TODO
+    description:
+      // TODO
+      "A fully native banking app: card management, instant peer-to-peer transfers, spending insights and bank-grade security, built separately in SwiftUI and Jetpack Compose for a platform-perfect feel.",
+    category: "Finance",
+    year: 2025, // TODO
+    role: "Senior iOS & Android Engineer", // TODO
+    platforms: ["ios", "android"],
+    stack: ["Swift", "SwiftUI", "Combine", "Kotlin", "Jetpack Compose", "Coroutines", "Hilt"], // TODO
+    links: {
+      appStore: "https://apps.apple.com/", // TODO
+      playStore: "https://play.google.com/store", // TODO
+    },
+    metrics: [
+      { value: "500k+", label: "Active users" }, // TODO
+      { value: "4.8★", label: "Store rating" }, // TODO
+      { value: "<1s", label: "Cold start" }, // TODO
+    ],
+    features: [
+      "Instant P2P transfers and QR payments", // TODO
+      "Virtual and physical card controls", // TODO
+      "Spending insights with category budgets", // TODO
+    ],
+    highlights: [
+      "Face ID / BiometricPrompt with Secure Enclave and Android Keystore-backed keys", // TODO
+      "Certificate pinning, jailbreak/root detection and encrypted local storage", // TODO
+      "Shared API contract tests keeping both native clients in lock-step", // TODO
+    ],
+    media: { screenshots: [] }, // TODO: "/projects/fintech-wallet/01.png", …
+    brandColor: "#6d5dfc", // TODO
+    draft: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 3 · TEMPLATE — High-scale Flutter e-commerce                       */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "shopfront", // TODO
+    name: "Shopfront", // TODO
+    tagline: "A single Flutter codebase serving millions of shoppers on iOS and Android.", // TODO
+    description:
+      // TODO
+      "A high-traffic commerce app with a server-driven home feed, lightning-fast search, one-tap checkout and live order tracking — shipped weekly from one Flutter codebase.",
+    category: "Shopping",
+    year: 2024, // TODO
+    role: "Flutter Tech Lead", // TODO
+    platforms: ["flutter"],
+    stack: ["Flutter", "Dart", "Riverpod", "GoRouter", "Dio", "Firebase", "Codemagic"], // TODO
+    links: {
+      appStore: "https://apps.apple.com/", // TODO
+      playStore: "https://play.google.com/store", // TODO
+    },
+    metrics: [
+      { value: "2M+", label: "Downloads" }, // TODO
+      { value: "60fps", label: "On mid-range Android" }, // TODO
+      { value: "+18%", label: "Checkout conversion" }, // TODO
+    ],
+    features: [
+      "Server-driven home feed and campaigns", // TODO
+      "Instant search with filters and voice input", // TODO
+      "One-tap checkout with Apple Pay and Google Pay", // TODO
+    ],
+    highlights: [
+      "Server-driven UI so marketing ships campaigns without app releases", // TODO
+      "Image pipeline and list virtualization keeping scrolling at 60fps on low-end devices", // TODO
+      "Platform channels for native payments and push, with full widget and golden test coverage", // TODO
+    ],
+    media: { screenshots: [] }, // TODO
+    brandColor: "#ff7a45", // TODO
+    draft: true,
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 4 · TEMPLATE — Real-time social / IoT                              */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "pulse-home", // TODO
+    name: "Pulse Home", // TODO
+    tagline: "Real-time control and live status for thousands of connected devices.", // TODO
+    description:
+      // TODO
+      "A smart-home companion that pairs devices over Bluetooth LE, streams live state over MQTT, and lets households share scenes and activity in real time — with widgets and Live Activities on the lock screen.",
+    category: "Lifestyle",
+    year: 2023, // TODO
+    role: "Senior Mobile Engineer", // TODO
+    platforms: ["ios", "android"],
+    stack: ["Kotlin Multiplatform", "SwiftUI", "Jetpack Compose", "Bluetooth LE", "MQTT", "WidgetKit"], // TODO
+    links: {
+      appStore: "https://apps.apple.com/", // TODO
+      playStore: "https://play.google.com/store", // TODO
+    },
+    metrics: [
+      { value: "120k", label: "Devices online" }, // TODO
+      { value: "<150ms", label: "Command latency" }, // TODO
+      { value: "99.95%", label: "Crash-free users" }, // TODO
+    ],
+    features: [
+      "Bluetooth LE pairing in under 10 seconds", // TODO
+      "Live device status, scenes and automations", // TODO
+      "Shared household activity feed", // TODO
+    ],
+    highlights: [
+      "Kotlin Multiplatform core sharing networking, state and BLE protocol logic", // TODO
+      "Offline-first sync with conflict resolution for shared scenes", // TODO
+      "Live Activities and widgets fed by background push", // TODO
+    ],
+    media: { screenshots: [] }, // TODO
+    brandColor: "#f472b6", // TODO
+    draft: true,
+  },
+] as const satisfies readonly MobileProject[];
