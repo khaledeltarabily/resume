@@ -1,17 +1,19 @@
 # Personal Resume Website
 
-A modern, animated, fully responsive resume/portfolio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS v4** and **Motion**.
+A mobile-developer portfolio that feels like a native app: built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS v4** and **Motion**.
 It is exported as a plain static site, so it runs on **GitHub Pages** for free today and can move to Vercel, Netlify, Cloudflare Pages or a custom domain later without code changes.
 
 ## ✨ Features
 
-- Dark / light theme (remembers the visitor's choice, no flash on load)
-- Aurora gradient background, glassmorphism cards, pointer-following spotlight
-- Scroll-reveal animations, rotating job titles, skills marquee, scroll progress bar
-- Active-section highlighting in the floating navbar, animated mobile menu
-- Accessible: semantic landmarks, skip link, keyboard focus styles, respects "reduce motion"
-- SEO metadata + Open Graph tags
-- **All content in one typed file**
+- Hero phone mockup that tilts toward the cursor on a spring and cycles your featured apps' screens
+- Floating iOS / Android / Flutter badges with parallax and magnetic hover
+- Tech-stack bento grid with platform-colored glows, code snippets and a CI/CD pipeline card
+- Interactive project showcase (segmented picker + phone) with App Store / Google Play buttons
+- Case-study bottom sheet with drag-to-dismiss (native `<dialog>`: focus trap and Esc built in)
+- Scroll-drawn experience timeline whose entries light up as the line reaches them
+- One-click copy-email with a toast; dark / light theme with a circular reveal
+- Accessible: semantic landmarks, skip link, keyboard focus styles, keyboard-navigable tabs, respects "reduce motion"
+- **All content in typed data files** — no component edits needed
 
 ## 🚀 Getting started
 
@@ -30,11 +32,33 @@ npm run dev        # http://localhost:3000
 
 ## ✏️ Make it yours
 
-Edit **[`src/content/resume.ts`](src/content/resume.ts)**. That's it.
-It's type-checked against [`src/types/resume.ts`](src/types/resume.ts), so a typo or missing field fails the build instead of shipping a broken page. Sections with empty lists (projects, education, …) hide automatically.
+All content lives in two files. Search them for `TODO` to find every placeholder.
+
+| File | What's in it |
+| --- | --- |
+| [`src/content/resume.ts`](src/content/resume.ts) | Profile, stats, socials, tech stack, experience, education |
+| [`src/content/projects.ts`](src/content/projects.ts) | Your apps: platforms, store links, metrics, features, engineering highlights, media |
+
+Both are type-checked against [`src/types/resume.ts`](src/types/resume.ts), so a typo or missing field fails the build instead of shipping a broken page. Sections with empty lists hide automatically.
+
+### Adding an app's screenshots
+
+1. Put images in `public/projects/<slug>/` (portrait phone ratio, e.g. 1179 × 2556 PNG/WebP).
+2. List them in that project's `media.screenshots`, e.g. `"/projects/rita/01.png"`. The first one is the cover.
+3. Optional: `media.video` (muted looping `.mp4`) plays in the phone frame; `media.icon` replaces the monogram.
+
+Until then, each app shows a placeholder screen in its `brandColor`.
+
+### Drafts and TODO slots
+
+- Projects with `draft: true` appear in `npm run dev` (with a "Draft" badge) but are **left out of production builds**, so template apps never reach the live site. Delete the flag once the data is real.
+- While running `npm run dev`, empty spots (metrics, highlights, screenshots) show dashed **TODO** boxes. They never render in production.
+
+### Other tweaks
 
 - **CV download:** put your PDF at `public/cv.pdf` and set `cvPath: "/cv.pdf"` in the profile.
-- **Colors:** change the tokens at the top of [`src/app/globals.css`](src/app/globals.css) (`--accent`, `--accent-2`, `--accent-3`, …) for both light and dark themes.
+- **Colors:** the "Deep Navy × Liquid Glass" tokens sit at the top of [`src/app/globals.css`](src/app/globals.css), for light (`:root`) and dark (`.dark`). `--accent` is the single action color, `--grad-1…3` the signature gradient (iOS → Flutter → Android), `--ios` / `--android` / `--flutter` / `--tooling` the platform colors, and the `--glass-*` / `--lens*` tokens shape the glass material.
+- **Default theme:** first-time visitors get dark (Deep Navy). Change `DEFAULT_THEME` in [`src/lib/theme.ts`](src/lib/theme.ts) to `"light"` or `"system"` (follow the OS).
 - **Fonts:** swap them in [`src/app/layout.tsx`](src/app/layout.tsx).
 - **Favicon:** replace `src/app/favicon.ico`.
 
@@ -49,7 +73,7 @@ src/
 │   ├── ui/              # Reusable, content-agnostic primitives (Section, Tag, SpotlightCard…)
 │   └── icons/           # Brand icons
 ├── config/              # Site + navigation config (deployment env vars live here)
-├── content/             # ✏️  Your resume data — the only file you need to edit
+├── content/             # ✏️  Your data: resume.ts + projects.ts
 ├── hooks/               # React hooks (theme, active section)
 ├── lib/                 # Pure helpers (dates, class names, base-path, theme store)
 └── types/               # Domain types for the resume
