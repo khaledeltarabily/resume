@@ -8,7 +8,7 @@ import type { Resume } from "@/types/resume";
  */
 export const resume = {
   profile: {
-    name: "Your Name",
+    name: "Khalid Eltarabeely",
     headline:
       "I design and build fast, accessible and delightful web experiences.",
     roles: [
