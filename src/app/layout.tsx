@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Background } from "@/components/layout/background";
 import { MotionProvider } from "@/components/layout/motion-provider";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { Toaster } from "@/components/ui/toast";
 import { siteConfig } from "@/config/site";
 import { resume } from "@/content/resume";
 import { themeInitScript } from "@/lib/theme";
@@ -10,21 +11,16 @@ import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
 
-const { name, roles, headline } = resume.profile;
-const title = `${name} — ${roles[0]}`;
+const { name, title: role, headline } = resume.profile;
+const title = `${name} — ${role}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title,
   description: headline,
   authors: [{ name }],
+  keywords: ["Senior Mobile Developer", "iOS", "Android", "Flutter", "Swift", "Kotlin", "Dart", name],
   alternates: { canonical: "./" },
   openGraph: {
     type: "profile",
@@ -38,17 +34,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#07070c" },
-  ],
+  // Matches the dark-first Deep Navy background (see DEFAULT_THEME in lib/theme.ts).
+  themeColor: "#050b14",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.locale}
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} dark`}
+      className={`${geistSans.variable} ${geistMono.variable} dark`}
       suppressHydrationWarning
     >
       <head>
@@ -65,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Background />
           <ScrollProgress />
           {children}
+          <Toaster />
         </MotionProvider>
       </body>
     </html>

@@ -67,5 +67,12 @@ export function subscribeToTheme(listener: () => void): () => void {
   return () => listeners.delete(listener);
 }
 
-/** Inlined in <head>; defaults to dark unless the visitor chose otherwise. */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}var d=document.documentElement;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t}catch(e){}})();`;
+/**
+ * Theme for first-time visitors. The Deep Navy palette is designed
+ * dark-first, so it opens in dark; use "system" to follow the OS.
+ * A visitor's own choice (via the toggle) always wins.
+ */
+export const DEFAULT_THEME: Theme | "system" = "dark";
+
+/** Inlined in <head> so the right theme is applied before the first paint. */
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("${STORAGE_KEY}");if(t!=="light"&&t!=="dark"){var f="${DEFAULT_THEME}";t=f==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):f}var d=document.documentElement;d.classList.toggle("dark",t==="dark");d.style.colorScheme=t}catch(e){}})();`;

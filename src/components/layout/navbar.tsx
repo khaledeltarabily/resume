@@ -28,7 +28,8 @@ export function Navbar({ initials }: { initials: string }) {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
         data-scrolled={isScrolled || undefined}
-        className="mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-transparent bg-bg/30 py-1.5 pr-1.5 pl-2 backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ease-out data-scrolled:border-border data-scrolled:bg-bg/70 data-scrolled:shadow-[0_8px_32px_-12px_rgb(0_0_0/0.25),inset_0_1px_0_rgb(255_255_255/0.05)] data-scrolled:backdrop-blur-xl"
+        // A floating Liquid Glass bar; the fill gets denser once content scrolls under it.
+        className="glass mx-auto flex max-w-3xl items-center justify-between gap-2 rounded-full border border-border py-1.5 pr-1.5 pl-2 transition-[background-color] duration-300 ease-out data-scrolled:[--glass-bg:color-mix(in_oklab,var(--bg)_62%,transparent)]"
       >
         <a
           href={`#${SECTION_IDS.home}`}
@@ -47,7 +48,7 @@ export function Navbar({ initials }: { initials: string }) {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    className="absolute inset-0 rounded-full bg-fg/[0.07]"
+                    className="absolute inset-0 rounded-full bg-[var(--lens)] shadow-[var(--lens-shadow)]"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                   />
                 )}
@@ -101,7 +102,7 @@ export function Navbar({ initials }: { initials: string }) {
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -6, scale: 0.96, filter: "blur(4px)", transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="mx-auto mt-2 flex max-w-3xl origin-top-right flex-col rounded-3xl border border-border bg-bg/90 p-2 shadow-[0_16px_48px_-16px_rgb(0_0_0/0.35)] backdrop-blur-xl md:hidden"
+            className="glass mx-auto mt-2 flex max-w-3xl origin-top-right flex-col rounded-3xl border border-border p-2 [--glass-bg:color-mix(in_oklab,var(--bg)_80%,transparent)] md:hidden"
           >
             {NAV_ITEMS.map(({ id, label }) => (
               <li key={id}>
