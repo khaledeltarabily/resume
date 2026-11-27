@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by a `.dark` class on <html> (see lib/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f7f6f3;
+  --fg: #15141b;
+  --muted: #55535f;
+  --subtle: #858391;
+  --border: rgb(21 20 27 / 0.09);
+  --card: rgb(255 255 255 / 0.55);
+  --accent: #6d4aff;
+  --accent-2: #0891b2;
+  --accent-3: #db2777;
+
+  --blob-1: rgb(167 139 250 / 0.35);
+  --blob-2: rgb(34 211 238 / 0.25);
+  --blob-3: rgb(244 114 182 / 0.2);
+  --grid-line: rgb(21 20 27 / 0.05);
+}
+
+.dark {
+  --bg: #07070c;
+  --fg: #ecebf3;
+  --muted: #a3a1b4;
+  --subtle: #6e6c80;
+  --border: rgb(255 255 255 / 0.08);
+  --card: rgb(255 255 255 / 0.03);
+  --accent: #a78bfa;
+  --accent-2: #22d3ee;
+  --accent-3: #f472b6;
+
+  --blob-1: rgb(124 58 237 / 0.28);
+  --blob-2: rgb(8 145 178 / 0.2);
+  --blob-3: rgb(219 39 119 / 0.14);
+  --grid-line: rgb(255 255 255 / 0.035);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
+
+  --animate-marquee: marquee 45s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Utilities ---------- */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility aurora {
+  animation: aurora 22s ease-in-out infinite alternate;
+}
+
+@utility aurora-delay-1 {
+  animation-delay: -7s;
+}
+
+@utility aurora-delay-2 {
+  animation-delay: -14s;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(0.95);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
