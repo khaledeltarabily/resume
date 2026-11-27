@@ -40,14 +40,10 @@ export function Section({
           </p>
           <h2
             id={headingId}
-            className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+            className="text-4xl font-semibold tracking-[-0.035em] text-balance sm:text-5xl"
           >
             {title}{" "}
-            {accent && (
-              <span className="font-display font-normal italic text-gradient">
-                {accent}
-              </span>
-            )}
+            {accent && <span className="text-gradient">{accent}</span>}
           </h2>
           {description && (
             <p className="mt-5 text-lg text-pretty text-muted">{description}</p>

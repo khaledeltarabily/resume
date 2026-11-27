@@ -4,9 +4,8 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-fg text-bg shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_30px_-8px_var(--accent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_12px_40px_-8px_var(--accent)] hover:-translate-y-0.5",
-  secondary:
-    "border border-border bg-card backdrop-blur-md hover:border-fg/20 hover:bg-fg/[0.04] hover:-translate-y-0.5",
+    "bg-fg text-bg shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_8px_30px_-10px_var(--accent)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_12px_40px_-10px_var(--accent)] hover:-translate-y-0.5",
+  secondary: "glass border border-border hover:border-fg/20 hover:-translate-y-0.5",
   ghost: "text-muted hover:text-fg",
 };
 

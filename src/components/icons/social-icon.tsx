@@ -1,5 +1,6 @@
 import { Globe, Mail } from "lucide-react";
 import type { SocialPlatform } from "@/types/resume";
+import { AppStoreIcon, GooglePlayIcon } from "./platform-icon";
 
 type IconProps = { className?: string };
 
@@ -33,6 +34,8 @@ const ICONS: Record<SocialPlatform, (props: IconProps) => React.ReactElement> = 
   x: XIcon,
   email: (props) => <Mail aria-hidden {...props} />,
   website: (props) => <Globe aria-hidden {...props} />,
+  appstore: AppStoreIcon,
+  playstore: GooglePlayIcon,
 };
 
 export function SocialIcon({
