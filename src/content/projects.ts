@@ -66,7 +66,60 @@ export const projects = [
   },
 
   /* ------------------------------------------------------------------ */
-  /* 2 · TEMPLATE — Fintech, native iOS + Android                       */
+  /* 2 · Nafeza — Egypt's National Single Window for Trade              */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "nafeza",
+    name: "Nafeza",
+    localizedName: { text: "نافذة", lang: "ar", dir: "rtl" },
+    tagline: "Customs and trade inquiries for Egypt's traders, on the go.",
+    description:
+      "The mobile app of Nafeza, Egypt's National Single Window for Trade. Traders follow their customs declarations in real time, search the customs tariff, check official exchange rates and see live queues at logistics service centers, so they can act fast and speed up clearance.",
+    category: "Business · Government",
+    year: 2020,
+    role: "Mobile Application Developer → Senior",
+    platforms: ["android", "ios"], // TODO: add "flutter" if the app is built with it
+    stack: ["Android", "iOS", "Cross-platform"], // TODO: e.g. "Flutter", "Dart", "REST"
+    links: {
+      appStore: "https://apps.apple.com/us/app/nafeza/id1481961269",
+      playStore: "https://play.google.com/store/apps/details?id=com.mts.nafeza",
+      website: "https://www.nafeza.gov.eg",
+    },
+    metrics: [
+      { value: "28→4", label: "Days to release customs" },
+      { value: "100K+", label: "Google Play downloads" },
+      { value: "4.0★", label: "Google Play rating" },
+    ],
+    features: [
+      "Track declarations live by national ID and mobile number: status, required documents, invoices and financial claims",
+      "Declarations split into in-progress and finished, with the details traders need to act",
+      "Customs tariff search by 10-digit HS code or goods name",
+      "Official customs exchange rates for every currency against the Egyptian pound",
+      "Live status of logistics service centers: people waiting, open windows and average wait",
+      "Account management with sub-accounts for organizations, e-delegations and Advance Cargo Information (ACID) requests",
+      "Transaction notifications and the latest Nafeza news",
+    ],
+    highlights: [
+      "Built and structured the Android and iOS apps from the start, and have maintained them since 2020",
+      "Part of the team behind the Nafeza Portal, the web platform the apps are built on",
+      // TODO: the engineering story, e.g. architecture, offline handling, Arabic RTL support
+    ],
+    media: {
+      // App screens cropped from the Google Play listing.
+      screenshots: [
+        "/projects/nafeza/01.jpg", // Home
+        "/projects/nafeza/02.jpg", // Track a customs declaration
+        "/projects/nafeza/03.jpg", // Logistics service centers map
+        "/projects/nafeza/04.jpg", // Advance Cargo Information (ACI) request
+        "/projects/nafeza/05.jpg", // Services guide
+      ],
+      icon: "/projects/nafeza/icon.png",
+    },
+    brandColor: "#17529e",
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 3 · TEMPLATE — Fintech, native iOS + Android                       */
   /* ------------------------------------------------------------------ */
   {
     slug: "fintech-wallet", // TODO
@@ -105,7 +158,7 @@ export const projects = [
   },
 
   /* ------------------------------------------------------------------ */
-  /* 3 · TEMPLATE — High-scale Flutter e-commerce                       */
+  /* 4 · TEMPLATE — High-scale Flutter e-commerce                       */
   /* ------------------------------------------------------------------ */
   {
     slug: "shopfront", // TODO
@@ -144,7 +197,7 @@ export const projects = [
   },
 
   /* ------------------------------------------------------------------ */
-  /* 4 · TEMPLATE — Real-time social / IoT                              */
+  /* 5 · TEMPLATE — Real-time social / IoT                              */
   /* ------------------------------------------------------------------ */
   {
     slug: "pulse-home", // TODO
