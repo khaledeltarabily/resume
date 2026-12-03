@@ -63,7 +63,9 @@ export const resume = {
     },
   ],
 
-  // The four beats of the scroll-driven intro. Keep titles short (they're huge).
+  // The five beats of the scroll-driven intro. Keep titles short (they're huge).
+  // Beat 1 (Sketch) is drawn by the living flow and beat 3 (Test) by the code core,
+  // so keep those two in place; the phone tells the rest.
   film: [
     {
       label: "Sketch",
@@ -76,6 +78,12 @@ export const resume = {
       title: "Native at the core",
       body: "SwiftUI on iOS, Jetpack Compose on Android, Flutter when one codebase is the smarter bet — always working with the platform, never against it.",
       tags: ["Swift", "Kotlin", "Dart", "SwiftUI", "Compose"],
+    },
+    {
+      label: "Test",
+      title: "Proven layer by layer",
+      body: "Business logic at the core, data and UI layered around it, every dependency pointing inward — and tests through every layer, so each change is proven before it ships.",
+      tags: ["Clean Architecture", "MVVM / MVI", "XCTest", "Espresso", "Golden tests"],
     },
     {
       label: "Ship",
