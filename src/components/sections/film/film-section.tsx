@@ -10,7 +10,11 @@ import { pad2 } from "@/lib/date";
 import type { FilmScene, MobileProject } from "@/types/resume";
 import { CursorLight } from "./cursor-light";
 import { FilmPhone } from "./film-phone";
+import { LivingFlow } from "./living-flow";
 import { TitleSlide, type TitleSlideProps } from "./title-slide";
+
+/** The first beat ("Sketch") is told by the living flow; the phone takes over from the next one. */
+const FLOW_STEP = 1;
 
 interface ShippedItem {
   name: string;
@@ -40,6 +44,8 @@ interface FilmSectionProps {
  */
 export function FilmSection({ heading, title, scenes, featured, shipped, nextId }: FilmSectionProps) {
   const ref = useRef<HTMLElement>(null);
+  /** The copy of the beat the living flow tells; its tag keeps clear of it. */
+  const flowTextRef = useRef<HTMLLIElement>(null);
   const count = scenes.length;
   const steps = count + 1;
   const [step, setStep] = useState(0);
@@ -71,7 +77,9 @@ export function FilmSection({ heading, title, scenes, featured, shipped, nextId 
       style={{ height: `${steps * 100}svh` }}
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <CursorLight />
+        {/* The living flow brings its own light, so the cursor pool steps aside for it. */}
+        <CursorLight isDimmed={step === FLOW_STEP} />
+        {count > 0 && <LivingFlow isActive={step === FLOW_STEP} textRef={flowTextRef} />}
         <h1 className="sr-only">{heading}</h1>
 
         {/* minmax(0, 1fr) on both axes, so the wide marquee can't stretch the column. */}
@@ -83,12 +91,12 @@ export function FilmSection({ heading, title, scenes, featured, shipped, nextId 
               data-active={step > 0 || undefined}
               className="relative col-start-1 row-start-1 grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-6 pt-24 pb-4 transition-opacity duration-500 not-data-active:pointer-events-none not-data-active:opacity-0 md:grid-cols-12 md:grid-rows-1 md:items-center md:gap-10 md:pt-20"
             >
-              {/* The phone: on top on small screens, on the right from md up. It rises in after the title. */}
+              {/* The phone: on top on small screens, on the right from md up. It rises in once the flow has had its turn. */}
               <div
-                data-active={step > 0 || undefined}
-                className="min-h-0 transition-[translate,scale] duration-700 ease-out not-data-active:translate-y-12 not-data-active:scale-95 md:order-2 md:col-span-5 md:h-[68svh]"
+                data-active={step > FLOW_STEP || undefined}
+                className="min-h-0 transition-[translate,scale,opacity] duration-700 ease-out not-data-active:translate-y-12 not-data-active:scale-95 not-data-active:opacity-0 md:order-2 md:col-span-5 md:h-[68svh]"
               >
-                <FilmPhone active={Math.max(0, sceneIndex)} project={featured} />
+                <FilmPhone active={Math.max(0, step - FLOW_STEP - 1)} project={featured} />
               </div>
 
               {/* Every beat sits in the same grid cell; only the active one is visible. */}
@@ -96,6 +104,7 @@ export function FilmSection({ heading, title, scenes, featured, shipped, nextId 
                 {scenes.map((scene, index) => (
                   <li
                     key={scene.label}
+                    ref={index === FLOW_STEP - 1 ? flowTextRef : undefined}
                     data-active={index === sceneIndex || undefined}
                     className="pointer-events-none col-start-1 row-start-1 translate-y-5 self-end opacity-0 blur-[6px] transition-[opacity,translate,filter] duration-500 ease-out data-active:pointer-events-auto data-active:translate-y-0 data-active:opacity-100 data-active:blur-none motion-reduce:translate-y-0 motion-reduce:blur-none md:self-center"
                   >

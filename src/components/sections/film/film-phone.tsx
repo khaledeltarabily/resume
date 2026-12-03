@@ -1,4 +1,4 @@
-import { CheckCircle2, PenLine, Rocket } from "lucide-react";
+import { CheckCircle2, Rocket } from "lucide-react";
 import { AndroidIcon, AppleIcon, AppStoreIcon, GooglePlayIcon } from "@/components/icons/platform-icon";
 import { AppScreen } from "@/components/ui/app-screen";
 import { DeviceFrame } from "@/components/ui/device-frame";
@@ -6,11 +6,12 @@ import { cn } from "@/lib/utils";
 import type { MobileProject } from "@/types/resume";
 
 /**
- * The phone in the intro. One device, four states that follow the story:
- * a wireframe (Sketch), the same layout as named components (Build), the real
- * app (Ship), and the app with release notes floating around it (Grow).
- * Everything cross-fades with CSS transitions keyed off `active`, so scrolling
- * back and forth quickly retargets instead of restarting.
+ * The phone in the intro. It takes over from the living flow (the Sketch
+ * beat) with three states that follow the story: the layout as named
+ * components (Build, `active` 0), the real app (Ship), and the app with
+ * release notes floating around it (Grow). Everything cross-fades with CSS
+ * transitions keyed off `active`, so scrolling back and forth quickly
+ * retargets instead of restarting.
  */
 export function FilmPhone({ active, project }: { active: number; project?: MobileProject }) {
   return (
@@ -19,18 +20,15 @@ export function FilmPhone({ active, project }: { active: number; project?: Mobil
       <div
         aria-hidden
         className="absolute inset-[-30%] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_30%,transparent),transparent)] opacity-40 blur-2xl transition-opacity duration-700 data-live:opacity-100"
-        data-live={active >= 2 || undefined}
+        data-live={active >= 1 || undefined}
       />
 
       <div className="relative h-full transition-transform duration-700 ease-in-out" style={{ transform: POSES[active] }}>
         <DeviceFrame className="w-full">
           <Layer isActive={active === 0}>
-            <BlueprintScreen variant="wire" />
+            <BlueprintScreen />
           </Layer>
-          <Layer isActive={active === 1}>
-            <BlueprintScreen variant="build" />
-          </Layer>
-          <Layer isActive={active >= 2}>{project && <AppScreen project={project} />}</Layer>
+          <Layer isActive={active >= 1}>{project && <AppScreen project={project} />}</Layer>
         </DeviceFrame>
       </div>
 
@@ -41,13 +39,8 @@ export function FilmPhone({ active, project }: { active: number; project?: Mobil
   );
 }
 
-/** Per-beat pose of the phone: tilted while sketching, upright once real. */
-const POSES = [
-  "rotate(-5deg) translateY(1.5%)",
-  "rotate(0deg) translateY(0)",
-  "rotate(3deg) translateY(-1%)",
-  "rotate(0deg) scale(0.97)",
-];
+/** Per-beat pose of the phone: upright while building, a little swagger once it ships. */
+const POSES = ["rotate(0deg) translateY(0)", "rotate(3deg) translateY(-1%)", "rotate(0deg) scale(0.97)"];
 
 function Layer({ isActive, children }: { isActive: boolean; children: React.ReactNode }) {
   return (
@@ -74,14 +67,12 @@ interface ChipSpec {
 }
 
 const CHIPS: readonly ChipSpec[] = [
-  { beat: 0, side: "left", top: "16%", icon: <PenLine className="size-3.5" />, text: "Onboarding flow", sub: "v3 · 12 screens" },
-  { beat: 0, side: "right", top: "62%", icon: <CheckCircle2 className="size-3.5" />, text: "Prototype", sub: "Ready for review" },
-  { beat: 1, side: "left", top: "22%", icon: <AppleIcon className="size-3.5" />, text: "SwiftUI", sub: "HomeView.swift" },
-  { beat: 1, side: "right", top: "58%", icon: <AndroidIcon className="size-3.5" />, text: "Compose", sub: "HomeScreen.kt" },
-  { beat: 2, side: "left", top: "20%", icon: <AppStoreIcon className="size-3.5" />, text: "App Store", sub: "Ready for Sale" },
-  { beat: 2, side: "right", top: "64%", icon: <GooglePlayIcon className="size-3.5" />, text: "Google Play", sub: "Published" },
-  { beat: 3, side: "left", top: "26%", icon: <Rocket className="size-3.5" />, text: "Release 2.4", sub: "Rolling out · 100%" },
-  { beat: 3, side: "right", top: "60%", icon: <CheckCircle2 className="size-3.5" />, text: "Crashlytics", sub: "No new issues" },
+  { beat: 0, side: "left", top: "22%", icon: <AppleIcon className="size-3.5" />, text: "SwiftUI", sub: "HomeView.swift" },
+  { beat: 0, side: "right", top: "58%", icon: <AndroidIcon className="size-3.5" />, text: "Compose", sub: "HomeScreen.kt" },
+  { beat: 1, side: "left", top: "20%", icon: <AppStoreIcon className="size-3.5" />, text: "App Store", sub: "Ready for Sale" },
+  { beat: 1, side: "right", top: "64%", icon: <GooglePlayIcon className="size-3.5" />, text: "Google Play", sub: "Published" },
+  { beat: 2, side: "left", top: "26%", icon: <Rocket className="size-3.5" />, text: "Release 2.4", sub: "Rolling out · 100%" },
+  { beat: 2, side: "right", top: "60%", icon: <CheckCircle2 className="size-3.5" />, text: "Crashlytics", sub: "No new issues" },
 ];
 
 function Chip({ isActive, icon, text, sub, side, top }: ChipSpec & { isActive: boolean }) {
@@ -108,17 +99,15 @@ function Chip({ isActive, icon, text, sub, side, top }: ChipSpec & { isActive: b
   );
 }
 
-/* ---------- Wireframe / component screens ---------- */
+/* ---------- Component screen ---------- */
 
 const BUILD_ACCENT = "#2dd4bf";
 
 /**
- * The same layout as the app placeholder, drawn as a blueprint: dashed boxes
- * while sketching, solid components with their names once it's being built.
+ * The same layout as the app placeholder, drawn as a blueprint: solid
+ * components labelled with their names, the way it's being built.
  */
-function BlueprintScreen({ variant }: { variant: "wire" | "build" }) {
-  const isBuild = variant === "build";
-
+function BlueprintScreen() {
   return (
     <div
       className="absolute inset-0 flex flex-col bg-[#081120] px-[6cqw] pt-[14cqw] pb-[7cqw] text-white select-none"
@@ -130,28 +119,22 @@ function BlueprintScreen({ variant }: { variant: "wire" | "build" }) {
     >
       {/* App bar */}
       <div className="flex items-center gap-[3cqw]">
-        <span
-          className={cn(
-            "size-[11cqw] rounded-[2.8cqw] border",
-            isBuild ? "bg-white/[0.07]" : "border-dashed border-white/35",
-          )}
-          style={isBuild ? { borderColor: BUILD_ACCENT } : undefined}
-        />
+        <span className="size-[11cqw] rounded-[2.8cqw] border bg-white/[0.07]" style={{ borderColor: BUILD_ACCENT }} />
         <span className="flex-1 space-y-[1.6cqw]">
-          <span className={cn("block h-[3cqw] w-[55%] rounded-full", isBuild ? "bg-white/60" : "bg-white/25")} />
+          <span className="block h-[3cqw] w-[55%] rounded-full bg-white/60" />
           <span className="block h-[2.2cqw] w-[30%] rounded-full bg-white/15" />
         </span>
       </div>
 
       {/* Hero card */}
-      <Block isBuild={isBuild} label={isBuild ? "HeroCard()" : "card"} className="mt-[6cqw] h-[38cqw] rounded-[5cqw]" />
+      <Block label="HeroCard()" className="mt-[6cqw] h-[38cqw] rounded-[5cqw]" />
 
       {/* List */}
-      <Block isBuild={isBuild} label={isBuild ? "LazyColumn" : "list"} className="mt-[5cqw] flex-1 rounded-[4cqw]">
+      <Block label="LazyColumn" className="mt-[5cqw] flex-1 rounded-[4cqw]">
         <div className="space-y-[3cqw] p-[3cqw] pt-[8cqw]">
           {[72, 54, 64].map((width) => (
             <div key={width} className="flex items-center gap-[3cqw]">
-              <span className={cn("size-[8cqw] shrink-0 rounded-[2.4cqw]", isBuild ? "bg-white/15" : "border border-dashed border-white/25")} />
+              <span className="size-[8cqw] shrink-0 rounded-[2.4cqw] bg-white/15" />
               <span className="block h-[2.2cqw] rounded-full bg-white/20" style={{ width: `${width}%` }} />
             </div>
           ))}
@@ -159,34 +142,20 @@ function BlueprintScreen({ variant }: { variant: "wire" | "build" }) {
       </Block>
 
       {/* Tab bar */}
-      <Block isBuild={isBuild} label={isBuild ? "TabView" : "tabs"} className="mt-[4cqw] h-[13cqw] rounded-[4cqw]" />
+      <Block label="TabView" className="mt-[4cqw] h-[13cqw] rounded-[4cqw]" />
     </div>
   );
 }
 
-function Block({
-  isBuild,
-  label,
-  className,
-  children,
-}: {
-  isBuild: boolean;
-  label: string;
-  className?: string;
-  children?: React.ReactNode;
-}) {
+function Block({ label, className, children }: { label: string; className?: string; children?: React.ReactNode }) {
   return (
     <div
-      className={cn(
-        "relative",
-        isBuild ? "border bg-white/[0.06]" : "border border-dashed border-white/35",
-        className,
-      )}
-      style={isBuild ? { borderColor: `color-mix(in oklab, ${BUILD_ACCENT} 70%, transparent)` } : undefined}
+      className={cn("relative border bg-white/[0.06]", className)}
+      style={{ borderColor: `color-mix(in oklab, ${BUILD_ACCENT} 70%, transparent)` }}
     >
       <span
         className="absolute top-[2cqw] left-[3cqw] font-mono text-[3.2cqw] leading-none"
-        style={{ color: isBuild ? BUILD_ACCENT : "rgb(255 255 255 / 0.5)" }}
+        style={{ color: BUILD_ACCENT }}
       >
         {label}
       </span>

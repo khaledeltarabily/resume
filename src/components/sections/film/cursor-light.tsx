@@ -10,8 +10,9 @@ const SPRING = { stiffness: 110, damping: 22, mass: 0.7 };
  * A soft pool of accent light that trails the cursor through the intro. It
  * follows on a spring, so it drifts after the pointer instead of being glued
  * to it. Decorative only: off for touch screens and for "reduce motion".
+ * `isDimmed` fades it out while a slide draws a light of its own.
  */
-export function CursorLight() {
+export function CursorLight({ isDimmed = false }: { isDimmed?: boolean }) {
   const isEnabled = useMediaQuery("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
   const [hasMoved, setHasMoved] = useState(false);
   const x = useMotionValue(0);
@@ -36,7 +37,7 @@ export function CursorLight() {
     <motion.div
       aria-hidden
       style={{ x: springX, y: springY }}
-      data-visible={hasMoved || undefined}
+      data-visible={(hasMoved && !isDimmed) || undefined}
       className="pointer-events-none absolute top-0 left-0 -mt-[18rem] -ml-[18rem] size-[36rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--accent)_24%,transparent),transparent)] opacity-0 transition-opacity duration-700 data-visible:opacity-100"
     />
   );

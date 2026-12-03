@@ -5,7 +5,7 @@ It is exported as a plain static site, so it runs on **GitHub Pages** for free t
 
 ## ✨ Features
 
-- **Intro film**: a sticky, scroll-driven story in four beats (Sketch → Build → Ship → Grow). A phone goes from wireframe, to named components, to your real app, with chips floating around it. Includes a chapter rail you can click, a "Skip intro" link, and a soft light that follows the cursor.
+- **Intro film**: a sticky, scroll-driven story in four beats (Sketch → Build → Ship → Grow). Sketch is a **living flow**: a creature made of twelve wireframe phones (launch screen, sign-in, home… settings) on a glowing spine, with rows of hairs in the iOS → Flutter → Android gradient, that swims after a light following your cursor and darts to wherever you tap. It's drawn on a canvas that only animates while that slide is on screen, follows the light/dark theme, and holds a still pose for "reduce motion". Then a phone takes over: named components, then your real app, with chips floating around it. Includes a chapter rail you can click, a "Skip intro" link, and a soft light that follows the cursor.
 - **Numbered chapters** (About, Approach, Selected work, More work, Recognition, Experience, Colophon, Contact). Sections with no content hide, and the numbers close up.
 - **Running head** in the header that names the chapter you're reading, plus a full-screen **Menu** index (native `<dialog>`: focus trap and Esc built in)
 - **Project plates**: each app as "Pl. 01" with a phone figure, crop marks and a "Role · result · stack" fold-out
