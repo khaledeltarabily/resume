@@ -16,13 +16,12 @@ export const resume = {
     titleHighlight: "Mobile",
     tagline: "8+ years building native & cross-platform experiences.",
     headline:
-      "I build fast, fluid apps for iOS and Android — natively in Swift and Kotlin, and cross-platform with Flutter — from first prototype to App Store and Google Play release.",
+      "I build fast, fluid apps for Android and iOS — with Flutter and native Android — from first prototype to App Store and Google Play release.",
     bio: [
-      // TODO: make these yours
-      "I'm a senior mobile developer who has spent the last eight years shipping apps people open every day. I work natively on iOS and Android, and reach for Flutter when one codebase is the smarter bet — the goal is always an app that feels at home on the device in your hand.",
-      "I care about the details users feel but rarely notice: launch time, scrolling that never drops a frame, gestures that respond instantly, and releases that go out without drama. I've led mobile teams, set up CI/CD and release trains, and mentored engineers along the way.",
+      "I'm a senior mobile developer at Misr Technology Services in Cairo, where I've spent the last seven years building Nafeza, Egypt's National Single Window for Trade. Its apps let traders track customs declarations, search the tariff and check exchange rates from their phone, and the platform helped cut customs release from 28 days to 4.",
+      "I started out building Android apps in Java as a freelancer and at agencies, from a lawyer-office app to a live video streaming network, and moved to Flutter to ship to both stores from one codebase. I care about clean code, solid architecture and apps that feel at home on the device in your hand.",
     ],
-    location: "Cairo, Egypt", // TODO
+    location: "Cairo, Egypt",
     email: "you@example.com", // TODO: your email (used by the copy button and mailto links)
     availability: {
       isAvailable: true,
@@ -33,15 +32,15 @@ export const resume = {
 
   socials: [
     { platform: "github", label: "GitHub", url: "https://github.com/your-username" }, // TODO
-    { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/your-username" }, // TODO
+    { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/khalid-eltarabeely-bb443117a" },
     { platform: "appstore", label: "App Store", url: "https://apps.apple.com/developer/id000000000" }, // TODO: your App Store developer page
     { platform: "playstore", label: "Google Play", url: "https://play.google.com/store/apps/dev?id=0000000000000000000" }, // TODO: your Play Console developer page
   ],
 
   stats: [
     { value: "8+", label: "Years building apps" },
-    { value: "20+", label: "Apps shipped" }, // TODO
-    { value: "3", label: "Platforms, one craft" },
+    { value: "10+", label: "Apps shipped" },
+    { value: "28→4", label: "Days to clear customs with Nafeza" },
   ],
 
   highlights: [
@@ -186,58 +185,66 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
   projects,
 
   // Smaller projects for the "More work" index (each row expands).
-  // TODO: every entry below is placeholder data. Replace it with your own work
-  // and delete `draft: true` — drafts only show while you run `npm run dev`.
   moreWork: [
     {
-      year: 2025,
-      client: "Freelance", // TODO
-      name: "Clinic Queue", // TODO
-      tagline: "Walk-in queue tickets for clinics, with live wait times.", // TODO
-      whatIDid: "Designed and built the Flutter app and its admin dashboard, from first sketch to both stores.", // TODO
-      result: "Average waiting-room time down 35% in the pilot clinics.", // TODO
-      stack: ["Flutter", "Riverpod", "Firebase"], // TODO
-      draft: true,
+      year: 2023,
+      client: "Independent",
+      name: "Expirest",
+      tagline: "A marketplace where pharmacists in Egypt sell unsold medicines before they expire.",
+      whatIDid:
+        "Built the app with Momen: pharmacists post unsold or slow-moving medicines at a discount and get offers from pharmacists across Egypt, so stock doesn't expire on the shelf.",
+      stack: ["Cross-platform"], // TODO: e.g. "Flutter", "Firebase"
     },
     {
-      year: 2024,
-      client: "Acme Mobile", // TODO
-      name: "Design System Kit", // TODO
-      tagline: "One component library shared by three apps.", // TODO
-      whatIDid: "Built SwiftUI and Compose twins of every component, with snapshot tests and a living catalog app.", // TODO
-      result: "New screens shipped about twice as fast.", // TODO
-      stack: ["SwiftUI", "Jetpack Compose", "Snapshot tests"], // TODO
-      draft: true,
+      year: 2021,
+      client: "Real-estate ERP", // TODO: the client's name
+      name: "Solid ERP",
+      tagline: "Business process management for real-estate companies, on iOS and Android.",
+      whatIDid:
+        "Built the iOS and Android apps for an integrated ERP that automates back-office work across technology, services and HR.",
+      stack: ["Cross-platform", "iOS", "Android"], // TODO: e.g. "Flutter"
     },
     {
-      year: 2022,
-      client: "Startup Labs", // TODO
-      name: "Rider Tracking", // TODO
-      tagline: "Live courier tracking for a last-mile delivery startup.", // TODO
-      whatIDid: "Built background location updates that respect battery and both platforms' privacy rules.", // TODO
-      result: "Battery use cut by 40% compared with the first version.", // TODO
-      stack: ["Kotlin", "Swift", "Core Location", "Fused Location"], // TODO
-      draft: true,
+      year: 2021,
+      client: "Misr Technology Services",
+      name: "Customs Attendance",
+      tagline: "Staff attendance and payroll for Egyptian Customs, on iOS and Android.",
+      whatIDid:
+        "Built and structured the iOS and Android apps: attendance, overtime and remarks, automatic salary calculation and data export.",
+      stack: ["Cross-platform", "iOS", "Android"], // TODO: e.g. "Flutter"
     },
     {
       year: 2020,
-      client: "Agency Co.", // TODO
-      name: "Recipe Box", // TODO
-      tagline: "Offline-first recipes app with home-screen widgets.", // TODO
-      whatIDid: "Took the app from Java to Kotlin, then added widgets, offline sync and dark mode.", // TODO
-      stack: ["Kotlin", "Room", "WorkManager", "Glance"], // TODO
-      url: "https://example.com", // TODO
-      draft: true,
+      client: "Misr Technology Services",
+      name: "Nafeza Portal",
+      tagline: "The web portal of Egypt's National Single Window for Trade.",
+      whatIDid:
+        "Built the portal with a team of five. Traders submit customs, inspection and port documents once, through a single platform.",
+      stack: ["Web"], // TODO: the portal's stack
+    },
+    {
+      year: 2019,
+      client: "Wingo Technology",
+      name: "Live video network",
+      tagline: "A social network for live streaming, video calls and trending videos.",
+      whatIDid: "Built the Android app: live streaming of special moments, video calls and a feed of the most popular videos.",
+      stack: ["Android", "Java"],
+    },
+    {
+      year: 2019,
+      client: "Tech Village",
+      name: "who caller? & ELBasha",
+      tagline: "Two Android apps for a Cairo web and marketing agency.",
+      whatIDid: "Built and structured both Android apps for agency clients.",
+      stack: ["Android", "Java"],
     },
     {
       year: 2018,
-      client: "Open source", // TODO
-      name: "swift-snapshot-diff", // TODO
-      tagline: "A tiny library that diffs UI snapshots in CI.", // TODO
-      whatIDid: "Wrote and maintain the library; it posts a visual diff on every pull request.", // TODO
-      stack: ["Swift", "GitHub Actions"], // TODO
-      url: "https://github.com/your-username", // TODO
-      draft: true,
+      client: "Freelance",
+      name: "Lawyer Office",
+      tagline: "A practice-management app for a law office.",
+      whatIDid: "Built and structured the Android app as a freelancer in Port Said.",
+      stack: ["Android", "Java"],
     },
   ],
 
@@ -269,75 +276,89 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
     },
   ],
 
-  // TODO: replace with your real roles, newest first. Dates are `YYYY-MM`;
-  // omit `end` for your current position.
   experience: [
     {
-      company: "Acme Mobile", // TODO
-      companyUrl: "https://example.com", // TODO
-      role: "Senior Mobile Developer", // TODO
-      location: "Remote", // TODO
-      start: "2023-01", // TODO
-      summary: "Leading mobile for a consumer product used by hundreds of thousands of people.", // TODO
+      company: "Misr Technology Services",
+      role: "Senior Mobile Application Developer",
+      location: "Cairo, Egypt",
+      start: "2022-01",
+      summary: "Leading mobile work on Nafeza, Egypt's National Single Window for Trade.",
       achievements: [
-        "Led a team of 5 across native iOS, native Android and a Flutter companion app.", // TODO
-        "Cut cold-start time by 40% and lifted crash-free sessions to 99.9%.", // TODO
-        "Built a CI/CD release train with Fastlane and staged rollouts, shipping weekly.", // TODO
+        "Build and maintain the Nafeza apps on Android and iOS, used by traders to follow customs declarations in real time.",
+        "Declaration tracking, customs tariff search, official exchange rates and live queue status for logistics service centers, all in one app.",
+        // TODO: add what you've led or improved as a senior (team size, releases, numbers)
       ],
-      stack: ["Swift", "SwiftUI", "Kotlin", "Compose", "Flutter", "Fastlane"], // TODO
-      platforms: ["ios", "android", "flutter"],
+      stack: ["Flutter", "Dart", "Android", "Java", "Clean code", "Agile"],
+      platforms: ["flutter", "android", "ios"],
     },
     {
-      company: "Startup Labs", // TODO
-      role: "Flutter Developer", // TODO
-      location: "Cairo, Egypt", // TODO
-      start: "2021-03", // TODO
-      end: "2022-12", // TODO
+      company: "Misr Technology Services",
+      role: "Mobile Application Developer",
+      location: "Cairo, Egypt",
+      start: "2019-12",
+      end: "2021-12",
       achievements: [
-        "Rebuilt two separate native apps as one Flutter codebase, halving release effort.", // TODO
-        "Introduced Riverpod, golden tests and a shared design system.", // TODO
+        "Built and structured the Nafeza mobile app and the Customs Attendance app for iOS and Android.",
+        "Helped build the Nafeza Portal, which cut customs release from 28 days to 4 so traders move cargo faster.",
       ],
-      stack: ["Flutter", "Dart", "Riverpod", "Firebase"], // TODO
-      platforms: ["flutter"],
+      stack: ["Flutter", "Android", "Java", "Cross-platform"],
+      platforms: ["flutter", "android", "ios"],
     },
     {
-      company: "Agency Co.", // TODO
-      role: "Android Developer", // TODO
-      start: "2019-06", // TODO
-      end: "2021-02", // TODO
+      company: "Wingo Technology LLC",
+      role: "Android Developer",
+      location: "Cairo, Egypt",
+      start: "2019-08",
+      end: "2019-11",
       achievements: [
-        "Shipped 8 client apps to Google Play, migrating Java codebases to Kotlin.", // TODO
-        "Adopted MVVM with Jetpack, Room and WorkManager for offline-first features.", // TODO
+        "Built a live video streaming social network: live streams, video calls and trending videos.",
       ],
-      stack: ["Kotlin", "Java", "Jetpack", "Room", "Retrofit"], // TODO
+      stack: ["Android", "Java"],
       platforms: ["android"],
     },
     {
-      company: "First Company", // TODO
-      role: "Junior iOS Developer", // TODO
-      start: "2017-09", // TODO
-      end: "2019-05", // TODO
+      company: "Tech Village for Marketing Solutions",
+      role: "Android Developer",
+      location: "Cairo, Egypt",
+      start: "2019-02",
+      end: "2019-07",
       achievements: [
-        "Built features in Swift and Objective-C for an app with 4.7★ on the App Store.", // TODO
-        "Wrote the team's first XCTest suites and automated TestFlight builds.", // TODO
+        "Built and structured the who caller? and ELBasha Android apps.",
       ],
-      stack: ["Swift", "Objective-C", "UIKit", "Core Data"], // TODO
-      platforms: ["ios"],
+      stack: ["Android", "Java"],
+      platforms: ["android"],
+    },
+    {
+      company: "Self-employed",
+      role: "Android Developer (Freelance)",
+      location: "Port Said, Egypt",
+      start: "2018-02",
+      end: "2019-01",
+      achievements: [
+        "Built and structured a Lawyer Office app for Android.",
+      ],
+      stack: ["Android", "Java"],
+      platforms: ["android"],
     },
   ],
 
   education: [
     {
-      institution: "Cairo University", // TODO
-      degree: "B.Sc. in Computer Science", // TODO
-      start: 2013, // TODO
-      end: 2017, // TODO
-      details: "Faculty of Computers and Artificial Intelligence.", // TODO
+      institution: "Suez Canal University",
+      degree: "Bachelor of Computers and Informatics, Information Systems",
+      start: 2014,
+      end: 2018,
+      details:
+        "Grade: Very Good. Graduation project: Clinics Online Reservation System. I built the Android app, where patients search doctors by specialty, find the nearest clinic and book an open slot.",
     },
   ],
 
   certifications: [
-    // TODO: replace with yours and delete `draft: true`.
-    { name: "Associate Android Developer", issuer: "Google", year: 2020, draft: true },
+    {
+      name: "The Complete Flutter Development Guide",
+      issuer: "Udemy",
+      year: 2021,
+      url: "https://www.udemy.com/certificate/UC-a07e8c36-b023-4c20-9875-6d50afcc1822/",
+    },
   ],
 } as const satisfies Resume;
