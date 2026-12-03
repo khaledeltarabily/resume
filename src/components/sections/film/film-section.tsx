@@ -8,13 +8,23 @@ import { DotList } from "@/components/ui/dot-list";
 import { SECTION_IDS } from "@/config/navigation";
 import { pad2 } from "@/lib/date";
 import type { FilmScene, MobileProject } from "@/types/resume";
+import { CodeCore } from "./code-core";
 import { CursorLight } from "./cursor-light";
 import { FilmPhone } from "./film-phone";
 import { LivingFlow } from "./living-flow";
 import { TitleSlide, type TitleSlideProps } from "./title-slide";
 
-/** The first beat ("Sketch") is told by the living flow; the phone takes over from the next one. */
+/**
+ * Beat 1 ("Sketch") is told by the living flow and beat 3 ("Test") by the
+ * code core; the phone tells the others.
+ */
 const FLOW_STEP = 1;
+const CORE_STEP = 3;
+
+/** The phone's state on a step (0 blueprint, 1 the app, 2 the app with release notes). It sits out the core's beat. */
+function phoneStateAt(step: number): number {
+  return Math.max(0, step - FLOW_STEP - 1 - (step > CORE_STEP ? 1 : 0));
+}
 
 interface ShippedItem {
   name: string;
@@ -44,12 +54,16 @@ interface FilmSectionProps {
  */
 export function FilmSection({ heading, title, scenes, featured, shipped, nextId }: FilmSectionProps) {
   const ref = useRef<HTMLElement>(null);
-  /** The copy of the beat the living flow tells; its tag keeps clear of it. */
+  /** The copy of the beats the canvas scenes tell; their tags keep clear of it. */
   const flowTextRef = useRef<HTMLLIElement>(null);
+  const coreTextRef = useRef<HTMLLIElement>(null);
+  /** Where the phone stands; the code core takes the same spot. */
+  const stageRef = useRef<HTMLDivElement>(null);
   const count = scenes.length;
   const steps = count + 1;
   const [step, setStep] = useState(0);
   const sceneIndex = step - 1;
+  const showsPhone = step > FLOW_STEP && step !== CORE_STEP;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
@@ -77,9 +91,10 @@ export function FilmSection({ heading, title, scenes, featured, shipped, nextId 
       style={{ height: `${steps * 100}svh` }}
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        {/* The living flow brings its own light, so the cursor pool steps aside for it. */}
-        <CursorLight isDimmed={step === FLOW_STEP} />
-        {count > 0 && <LivingFlow isActive={step === FLOW_STEP} textRef={flowTextRef} />}
+        {/* The canvas scenes bring their own light, so the cursor pool steps aside for them. */}
+        <CursorLight isDimmed={step === FLOW_STEP || step === CORE_STEP} />
+        {count >= FLOW_STEP && <LivingFlow isActive={step === FLOW_STEP} textRef={flowTextRef} />}
+        {count >= CORE_STEP && <CodeCore isActive={step === CORE_STEP} stageRef={stageRef} textRef={coreTextRef} />}
         <h1 className="sr-only">{heading}</h1>
 
         {/* minmax(0, 1fr) on both axes, so the wide marquee can't stretch the column. */}
@@ -91,12 +106,15 @@ export function FilmSection({ heading, title, scenes, featured, shipped, nextId 
               data-active={step > 0 || undefined}
               className="relative col-start-1 row-start-1 grid min-h-0 grid-rows-[minmax(0,1fr)_auto] gap-6 pt-24 pb-4 transition-opacity duration-500 not-data-active:pointer-events-none not-data-active:opacity-0 md:grid-cols-12 md:grid-rows-1 md:items-center md:gap-10 md:pt-20"
             >
-              {/* The phone: on top on small screens, on the right from md up. It rises in once the flow has had its turn. */}
-              <div
-                data-active={step > FLOW_STEP || undefined}
-                className="min-h-0 transition-[translate,scale,opacity] duration-700 ease-out not-data-active:translate-y-12 not-data-active:scale-95 not-data-active:opacity-0 md:order-2 md:col-span-5 md:h-[68svh]"
-              >
-                <FilmPhone active={Math.max(0, step - FLOW_STEP - 1)} project={featured} />
+              {/* The stage: on top on small screens, on the right from md up. */}
+              <div ref={stageRef} className="min-h-0 md:order-2 md:col-span-5 md:h-[68svh]">
+                {/* The phone rises in once the flow has had its turn, and steps aside while the core tells its beat. */}
+                <div
+                  data-active={showsPhone || undefined}
+                  className="h-full transition-[translate,scale,opacity] duration-700 ease-out not-data-active:translate-y-12 not-data-active:scale-95 not-data-active:opacity-0"
+                >
+                  <FilmPhone active={phoneStateAt(step)} project={featured} />
+                </div>
               </div>
 
               {/* Every beat sits in the same grid cell; only the active one is visible. */}
@@ -104,7 +122,7 @@ export function FilmSection({ heading, title, scenes, featured, shipped, nextId 
                 {scenes.map((scene, index) => (
                   <li
                     key={scene.label}
-                    ref={index === FLOW_STEP - 1 ? flowTextRef : undefined}
+                    ref={index === FLOW_STEP - 1 ? flowTextRef : index === CORE_STEP - 1 ? coreTextRef : undefined}
                     data-active={index === sceneIndex || undefined}
                     className="pointer-events-none col-start-1 row-start-1 translate-y-5 self-end opacity-0 blur-[6px] transition-[opacity,translate,filter] duration-500 ease-out data-active:pointer-events-auto data-active:translate-y-0 data-active:opacity-100 data-active:blur-none motion-reduce:translate-y-0 motion-reduce:blur-none md:self-center"
                   >

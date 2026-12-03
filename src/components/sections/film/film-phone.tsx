@@ -9,7 +9,8 @@ import type { MobileProject } from "@/types/resume";
  * The phone in the intro. It takes over from the living flow (the Sketch
  * beat) with three states that follow the story: the layout as named
  * components (Build, `active` 0), the real app (Ship), and the app with
- * release notes floating around it (Grow). Everything cross-fades with CSS
+ * release notes floating around it (Grow). It steps aside for the Test beat,
+ * which the code core tells. Everything cross-fades with CSS
  * transitions keyed off `active`, so scrolling back and forth quickly
  * retargets instead of restarting.
  */
