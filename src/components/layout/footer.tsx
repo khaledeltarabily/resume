@@ -1,22 +1,21 @@
 import { ArrowUp } from "lucide-react";
-import { SECTION_IDS } from "@/config/navigation";
 import { Container } from "@/components/ui/container";
+import { SECTION_IDS } from "@/config/navigation";
 
-export function Footer({ name }: { name: string }) {
-  const year = new Date().getFullYear();
-
+export function Footer({ name, location, year }: { name: string; location: string; year: number }) {
   return (
-    <footer className="border-t border-border py-10">
-      <Container className="flex flex-col items-center justify-between gap-4 text-sm text-subtle sm:flex-row">
+    <footer className="border-t border-dashed border-fg/15 py-10">
+      <Container className="flex flex-col gap-4 font-mono text-[11px] tracking-[0.16em] text-subtle uppercase sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {year} {name}. Crafted with the same care as my apps.
+          © {year} {name}
         </p>
+        <p>{location} · Designed &amp; built by hand</p>
         <a
-          href={`#${SECTION_IDS.home}`}
-          className="group inline-flex items-center gap-2 transition-colors hover:text-fg"
+          href={`#${SECTION_IDS.top}`}
+          className="group inline-flex items-center gap-2 transition-colors duration-200 hover:text-fg"
         >
           Back to top
-          <ArrowUp className="size-4 transition-transform group-hover:-translate-y-0.5" />
+          <ArrowUp className="size-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5" />
         </a>
       </Container>
     </footer>

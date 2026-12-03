@@ -1,40 +1,73 @@
-import { SECTION_IDS } from "@/config/navigation";
+import { FileDown } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-import type { Highlight } from "@/types/resume";
+import { SECTION_IDS } from "@/config/navigation";
+import { withBasePath } from "@/lib/paths";
+import type { Profile, Stat } from "@/types/resume";
 
 interface AboutSectionProps {
-  bio: readonly string[];
-  highlights: readonly Highlight[];
+  number: string;
+  profile: Profile;
+  /** Key facts shown as a row under the bio: the stats plus where you are now. */
+  facts: readonly Stat[];
 }
 
-export function AboutSection({ bio, highlights }: AboutSectionProps) {
+export function AboutSection({ number, profile, facts }: AboutSectionProps) {
+  const [lead, ...rest] = profile.bio;
+  const { availability, cvPath, location } = profile;
+
   return (
-    <Section id={SECTION_IDS.about} eyebrow="01 · About" title="A little" accent="about me">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <Reveal className="space-y-5 text-lg leading-relaxed text-pretty text-muted">
-          {bio.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+    <Section id={SECTION_IDS.about} number={number} title="About" meta={`Based in ${location}`}>
+      <div className="grid gap-10 lg:grid-cols-12">
+        <Reveal className="space-y-6 lg:col-span-8">
+          {lead && (
+            <p className="text-2xl leading-snug tracking-[-0.02em] text-pretty sm:text-[2rem] sm:leading-[1.25]">{lead}</p>
+          )}
+          {rest.map((paragraph) => (
+            <p key={paragraph} className="max-w-2xl text-lg text-pretty text-muted">
+              {paragraph}
+            </p>
           ))}
         </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {highlights.map((highlight, index) => (
-            <Reveal as="li" key={highlight.title} delay={index * 0.08}>
-              <SpotlightCard className="h-full p-6">
-                <span className="font-mono text-xs text-accent">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-3 text-lg font-medium">{highlight.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {highlight.description}
-                </p>
-              </SpotlightCard>
+        <Reveal delay={0.08} className="flex flex-col items-start gap-5 lg:col-span-4 lg:items-end lg:pt-2">
+          {availability && (
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-border px-4 py-2 text-sm text-muted">
+              <span className="relative flex size-2">
+                {availability.isAvailable && (
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-android opacity-60 motion-reduce:hidden" />
+                )}
+                <span
+                  className={
+                    availability.isAvailable
+                      ? "relative inline-flex size-2 rounded-full bg-android"
+                      : "relative inline-flex size-2 rounded-full bg-subtle"
+                  }
+                />
+              </span>
+              {availability.label}
+            </p>
+          )}
+          {cvPath && (
+            <ButtonLink href={withBasePath(cvPath)} variant="secondary" download>
+              <FileDown className="size-4" />
+              Download CV
+            </ButtonLink>
+          )}
+        </Reveal>
+      </div>
+
+      {facts.length > 0 && (
+        <dl className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
+          {facts.map((fact, index) => (
+            <Reveal key={fact.label} delay={index * 0.05} className="border-t border-dashed border-fg/15 pt-5">
+              <dt className="font-mono text-[11px] tracking-[0.16em] text-subtle uppercase">{fact.label}</dt>
+              <dd className="mt-3 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{fact.value}</dd>
             </Reveal>
           ))}
-        </ul>
-      </div>
+        </dl>
+      )}
     </Section>
   );
 }

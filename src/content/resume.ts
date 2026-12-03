@@ -63,6 +63,34 @@ export const resume = {
     },
   ],
 
+  // The four beats of the scroll-driven intro. Keep titles short (they're huge).
+  film: [
+    {
+      label: "Sketch",
+      title: "Starting from a sketch",
+      body: "Every app begins as a rough flow: who opens it, what they need in the first ten seconds, and what can wait for version two.",
+      tags: ["User flows", "Figma", "Prototypes", "Product specs"],
+    },
+    {
+      label: "Build",
+      title: "Native at the core",
+      body: "SwiftUI on iOS, Jetpack Compose on Android, Flutter when one codebase is the smarter bet — always working with the platform, never against it.",
+      tags: ["Swift", "Kotlin", "Dart", "SwiftUI", "Compose"],
+    },
+    {
+      label: "Ship",
+      title: "Into both stores",
+      body: "Automated builds, tests and signing turn every merge into a release candidate, so shipping weekly feels routine instead of risky.",
+      tags: ["App Store", "Google Play", "TestFlight", "Fastlane", "CI/CD"],
+    },
+    {
+      label: "Grow",
+      title: "Letting it live",
+      body: "Launch is where the real work starts: crash-free sessions, faster cold starts, and features people actually come back for.",
+      tags: ["Analytics", "Crashlytics", "Feature flags", "Staged rollouts"],
+    },
+  ],
+
   stack: [
     {
       id: "ios",
@@ -149,6 +177,90 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
 
   projects,
 
+  // Smaller projects for the "More work" index (each row expands).
+  // TODO: every entry below is placeholder data. Replace it with your own work
+  // and delete `draft: true` — drafts only show while you run `npm run dev`.
+  moreWork: [
+    {
+      year: 2025,
+      client: "Freelance", // TODO
+      name: "Clinic Queue", // TODO
+      tagline: "Walk-in queue tickets for clinics, with live wait times.", // TODO
+      whatIDid: "Designed and built the Flutter app and its admin dashboard, from first sketch to both stores.", // TODO
+      result: "Average waiting-room time down 35% in the pilot clinics.", // TODO
+      stack: ["Flutter", "Riverpod", "Firebase"], // TODO
+      draft: true,
+    },
+    {
+      year: 2024,
+      client: "Acme Mobile", // TODO
+      name: "Design System Kit", // TODO
+      tagline: "One component library shared by three apps.", // TODO
+      whatIDid: "Built SwiftUI and Compose twins of every component, with snapshot tests and a living catalog app.", // TODO
+      result: "New screens shipped about twice as fast.", // TODO
+      stack: ["SwiftUI", "Jetpack Compose", "Snapshot tests"], // TODO
+      draft: true,
+    },
+    {
+      year: 2022,
+      client: "Startup Labs", // TODO
+      name: "Rider Tracking", // TODO
+      tagline: "Live courier tracking for a last-mile delivery startup.", // TODO
+      whatIDid: "Built background location updates that respect battery and both platforms' privacy rules.", // TODO
+      result: "Battery use cut by 40% compared with the first version.", // TODO
+      stack: ["Kotlin", "Swift", "Core Location", "Fused Location"], // TODO
+      draft: true,
+    },
+    {
+      year: 2020,
+      client: "Agency Co.", // TODO
+      name: "Recipe Box", // TODO
+      tagline: "Offline-first recipes app with home-screen widgets.", // TODO
+      whatIDid: "Took the app from Java to Kotlin, then added widgets, offline sync and dark mode.", // TODO
+      stack: ["Kotlin", "Room", "WorkManager", "Glance"], // TODO
+      url: "https://example.com", // TODO
+      draft: true,
+    },
+    {
+      year: 2018,
+      client: "Open source", // TODO
+      name: "swift-snapshot-diff", // TODO
+      tagline: "A tiny library that diffs UI snapshots in CI.", // TODO
+      whatIDid: "Wrote and maintain the library; it posts a visual diff on every pull request.", // TODO
+      stack: ["Swift", "GitHub Actions"], // TODO
+      url: "https://github.com/your-username", // TODO
+      draft: true,
+    },
+  ],
+
+  // Awards, store features, talks, press. Placeholder data, as above.
+  recognition: [
+    {
+      name: "App Store feature", // TODO
+      detail: "Shopfront in “Apps We Love”, MENA storefronts", // TODO
+      year: 2024, // TODO
+      draft: true,
+    },
+    {
+      name: "Google Play shortlist", // TODO
+      detail: "Pulse Home, Best Everyday Essentials", // TODO
+      year: 2023, // TODO
+      draft: true,
+    },
+    {
+      name: "Conference talk", // TODO
+      detail: "“Shipping weekly without drama” — Flutter Cairo meetup", // TODO
+      year: 2022, // TODO
+      draft: true,
+    },
+    {
+      name: "Hackathon, 1st place", // TODO
+      detail: "Offline-first health app built in 48 hours", // TODO
+      year: 2019, // TODO
+      draft: true,
+    },
+  ],
+
   // TODO: replace with your real roles, newest first. Dates are `YYYY-MM`;
   // omit `end` for your current position.
   experience: [
@@ -217,7 +329,7 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
   ],
 
   certifications: [
-    // TODO: add yours, e.g.
-    // { name: "Associate Android Developer", issuer: "Google", year: 2020, url: "https://…" },
+    // TODO: replace with yours and delete `draft: true`.
+    { name: "Associate Android Developer", issuer: "Google", year: 2020, draft: true },
   ],
 } as const satisfies Resume;

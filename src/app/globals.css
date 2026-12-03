@@ -98,6 +98,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -124,15 +125,22 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --animate-rise: rise 900ms var(--ease-out) both;
-  --animate-scroll-hint: scroll-hint 2.2s var(--ease-in-out) infinite;
   --animate-beam: beam 7s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
 }
 
-/* The project showcase transitions its brand color; registering the property
-   lets the browser interpolate it instead of snapping. */
+/* Title-slide animations. `inline`, so `var(--orbit-duration)` resolves on each
+   ring (a per-element speed) instead of once on :root. */
+@theme inline {
+  --animate-letter: letter-rise 1000ms var(--ease-out) both;
+  --animate-orbit: orbit var(--orbit-duration, 24s) linear infinite;
+  --animate-orbit-reverse: orbit var(--orbit-duration, 24s) linear infinite reverse;
+  --animate-marquee: marquee 70s linear infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-drift: drift 6s ease-in-out infinite;
+}
+
+/* Each work plate sets `--brand` to its app's color (glow, store-button shadow).
+   Registering it as a color lets the browser interpolate it if it ever animates. */
 @property --brand {
   syntax: "<color>";
   inherits: true;
@@ -224,13 +232,6 @@
   animation-delay: -14s;
 }
 
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
 /* ---------- Keyframes ---------- */
 @keyframes aurora {
   0% {
@@ -244,49 +245,50 @@
   }
 }
 
-/* Hero words slide up out of their mask. */
-@keyframes rise {
+/* ---------- Intro title slide ---------- */
+
+/* Each letter of the name rises out of its line's mask. */
+@keyframes letter-rise {
   from {
-    transform: translateY(105%) rotate(3deg);
+    transform: translateY(108%) rotate(6deg);
     opacity: 0;
   }
 }
 
-/* Gentle idle bob for the hero phone and badges. */
-@keyframes float {
+/* Orbits spin with the individual `rotate` property, so they compose with
+   the transforms that place and tilt them. `--orbit-duration` sets the speed. */
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Two identical copies side by side; moving by half loops seamlessly. */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes twinkle {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+    scale: 0.6;
   }
   50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-/* Dot travelling down the scroll-hint "mouse". */
-@keyframes scroll-hint {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  30% {
     opacity: 1;
-  }
-  80%,
-  100% {
-    transform: translateY(10px);
-    opacity: 0;
+    scale: 1;
   }
 }
 
-/* A build sweeping through the CI/CD pipeline on the tooling card. The
-   sweeping layer is as wide as the track, so translateX(100%) crosses it. */
-@keyframes pipeline {
-  from {
-    transform: translateX(-30%);
+@keyframes drift {
+  0%,
+  100% {
+    translate: 0 0;
   }
-  to {
-    transform: translateX(100%);
+  50% {
+    translate: 0 -10px;
   }
 }
 
@@ -325,30 +327,53 @@
   animation: var(--animate-beam);
 }
 
-/* Pointer-following highlight on a card's border (see SpotlightCard).
-   `--glow` lets a card use its platform color instead of the brand accent. */
-@utility border-spotlight {
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    260px circle at var(--x, 50%) var(--y, 50%),
-    color-mix(in oklab, var(--glow, var(--accent)) 80%, transparent),
-    color-mix(in oklab, var(--glow, var(--accent)) 25%, transparent) 40%,
-    transparent 70%
-  );
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
+/* ---------- Menu overlay ----------
+   A native modal <dialog> (focus trap and Esc for free). It fades in from the
+   top-right, where the Menu button lives, and its rows stagger in by `--i`.
+   Closing is faster than opening. `display`/`overlay` transition discretely
+   so the exit can play before the dialog leaves the top layer. */
+.menu-dialog {
+  opacity: 0;
+  transform: scale(0.985);
+  transform-origin: top right;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    display 160ms allow-discrete,
+    overlay 160ms allow-discrete;
 }
 
-/* ---------- Case-study sheet ----------
-   The native <dialog> gives focus trapping and Esc for free; its own backdrop
-   is replaced by an animated one inside the sheet component. */
-dialog.sheet-dialog::backdrop {
-  background: transparent;
+.menu-dialog[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: 240ms;
+}
+
+@starting-style {
+  .menu-dialog[open] {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.menu-dialog .menu-item {
+  transition:
+    opacity 320ms var(--ease-out),
+    translate 320ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 35ms + 60ms);
+}
+
+@starting-style {
+  .menu-dialog[open] .menu-item {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* The page behind an open menu doesn't scroll. Pure CSS, so the lock is gone
+   the instant the dialog closes, before a menu link scrolls the page. */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 /* ---------- Theme switch ----------

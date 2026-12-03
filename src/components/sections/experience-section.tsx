@@ -1,87 +1,112 @@
 import { ArrowUpRight } from "lucide-react";
-import { SECTION_IDS } from "@/config/navigation";
+import { DotList } from "@/components/ui/dot-list";
+import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-import { PlatformTagList, TagList } from "@/components/ui/tag";
-import { formatDuration, formatPeriod } from "@/lib/date";
-import type { Experience } from "@/types/resume";
-import { Timeline, TimelineItem } from "./timeline";
+import { SECTION_IDS } from "@/config/navigation";
+import { formatDuration, formatYearRange, yearOf } from "@/lib/date";
+import type { Education, Experience } from "@/types/resume";
 
-export function ExperienceSection({ items }: { items: readonly Experience[] }) {
+interface ExperienceSectionProps {
+  number: string;
+  items: readonly Experience[];
+  education: readonly Education[];
+}
+
+/** Roles as a ledger: years on the left, the work on the right. Newest first. */
+export function ExperienceSection({ number, items, education }: ExperienceSectionProps) {
+  const firstYear = Math.min(...items.map((item) => yearOf(item.start)));
+
   return (
     <Section
       id={SECTION_IDS.experience}
-      eyebrow="04 · Experience"
-      title="Eight years,"
-      accent="shipped to stores"
-      description="From first apps to leading mobile teams: the roles, the platforms and the impact along the way."
+      number={number}
+      title="Experience"
+      meta={items.length > 0 ? formatYearRange(firstYear) : undefined}
     >
-      <Timeline className="space-y-8 sm:space-y-10">
-        {items.map((item, index) => (
-          <TimelineItem
-            key={`${item.company}-${item.start}`}
-            label={item.start.slice(0, 4)}
-            isCurrent={!item.end}
-            delay={Math.min(index, 2) * 0.05}
+      <ol>
+        {items.map((job) => (
+          <Reveal
+            as="li"
+            key={`${job.company}-${job.start}`}
+            className="grid gap-x-10 gap-y-3 border-t border-dashed border-fg/15 py-8 md:grid-cols-12"
           >
-            <ExperienceCard item={item} />
-          </TimelineItem>
-        ))}
-      </Timeline>
-    </Section>
-  );
-}
+            <div className="md:col-span-3">
+              <p className="font-serif text-xl text-muted italic">
+                {formatYearRange(yearOf(job.start), job.end ? yearOf(job.end) : undefined)}
+              </p>
+              <p className="mt-1 flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-subtle uppercase">
+                {!job.end && (
+                  <span className="relative flex size-1.5">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-android opacity-60 motion-reduce:hidden" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-android" />
+                  </span>
+                )}
+                {formatDuration(job.start, job.end)}
+              </p>
+            </div>
 
-function ExperienceCard({ item }: { item: Experience }) {
-  return (
-    <SpotlightCard className="p-6 sm:p-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-        <div>
-          <h3 className="flex flex-wrap items-center gap-2.5 text-xl font-semibold tracking-tight">
-            {item.role}
-            {!item.end && (
-              <span className="rounded-full border border-android/30 bg-android/10 px-2 py-0.5 font-mono text-[0.65rem] font-normal text-android">
-                Now
-              </span>
-            )}
-          </h3>
-          <p className="mt-1 text-muted">
-            {item.companyUrl ? (
-              <a
-                href={item.companyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-fg transition-colors hover:text-accent"
+            <div className="md:col-span-9">
+              <h3 className="text-2xl font-semibold tracking-tight">{job.role}</h3>
+              <p className="mt-1 text-muted">
+                {job.companyUrl ? (
+                  <a
+                    href={job.companyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 text-fg transition-colors hover:text-accent"
+                  >
+                    {job.company}
+                    <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                ) : (
+                  <span className="text-fg">{job.company}</span>
+                )}
+                {job.location && <span> · {job.location}</span>}
+              </p>
+              {job.summary && <p className="mt-4 max-w-2xl text-lg text-pretty">{job.summary}</p>}
+              {job.achievements.length > 0 && (
+                <ul className="mt-4 max-w-2xl space-y-2 text-muted">
+                  {job.achievements.map((achievement) => (
+                    <li key={achievement} className="grid grid-cols-[1.25rem_1fr] text-pretty">
+                      <span aria-hidden className="text-subtle">
+                        —
+                      </span>
+                      {achievement}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <DotList items={job.stack} className="mt-5 font-mono text-xs text-subtle" />
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+
+      {education.length > 0 && (
+        <div className="mt-12">
+          <p className="mb-2 font-mono text-[11px] tracking-[0.18em] text-subtle uppercase">Education</p>
+          <ol>
+            {education.map((item) => (
+              <Reveal
+                as="li"
+                key={item.institution}
+                className="grid gap-x-10 gap-y-2 border-t border-dashed border-fg/15 py-6 md:grid-cols-12"
               >
-                {item.company}
-                <ArrowUpRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            ) : (
-              <span className="text-fg">{item.company}</span>
-            )}
-            {item.location && <span> · {item.location}</span>}
-          </p>
+                <p className="font-serif text-xl text-muted italic md:col-span-3">
+                  {formatYearRange(item.start, item.end)}
+                </p>
+                <div className="md:col-span-9">
+                  <h3 className="text-xl font-semibold tracking-tight">{item.degree}</h3>
+                  <p className="mt-1 text-muted">
+                    <span className="text-fg">{item.institution}</span>
+                    {item.details && <span> · {item.details}</span>}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
         </div>
-        <p className="shrink-0 font-mono text-xs text-subtle sm:text-right">
-          <time dateTime={item.start}>{formatPeriod(item.start, item.end)}</time>
-          <span className="block sm:mt-1">{formatDuration(item.start, item.end)}</span>
-        </p>
-      </div>
-
-      {item.platforms && <PlatformTagList platforms={item.platforms} className="mt-5" />}
-
-      {item.summary && <p className="mt-5 text-pretty text-muted">{item.summary}</p>}
-
-      <ul className="mt-5 space-y-2.5">
-        {item.achievements.map((achievement) => (
-          <li key={achievement} className="flex gap-3 text-sm leading-relaxed text-muted sm:text-base">
-            <span aria-hidden className="mt-2.5 size-1 shrink-0 rounded-full bg-accent" />
-            {achievement}
-          </li>
-        ))}
-      </ul>
-
-      <TagList items={item.stack} className="mt-6" />
-    </SpotlightCard>
+      )}
+    </Section>
   );
 }

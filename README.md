@@ -1,19 +1,19 @@
 # Personal Resume Website
 
-A mobile-developer portfolio that feels like a native app: built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS v4** and **Motion**.
+A mobile-developer portfolio laid out like an editorial catalog: numbered chapters, project "plates" and figures, and a scroll-driven intro. Built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS v4** and **Motion**.
 It is exported as a plain static site, so it runs on **GitHub Pages** for free today and can move to Vercel, Netlify, Cloudflare Pages or a custom domain later without code changes.
 
 ## ✨ Features
 
-- Hero phone mockup that tilts toward the cursor on a spring and cycles your featured apps' screens
-- Floating iOS / Android / Flutter badges with parallax and magnetic hover
-- Tech-stack bento grid with platform-colored glows, code snippets and a CI/CD pipeline card
-- Interactive project showcase (segmented picker + phone) with App Store / Google Play buttons
-- Case-study bottom sheet with drag-to-dismiss (native `<dialog>`: focus trap and Esc built in)
-- Scroll-drawn experience timeline whose entries light up as the line reaches them
+- **Intro film**: a sticky, scroll-driven story in four beats (Sketch → Build → Ship → Grow). A phone goes from wireframe, to named components, to your real app, with chips floating around it. Includes a chapter rail you can click, a "Skip intro" link, and a soft light that follows the cursor.
+- **Numbered chapters** (About, Approach, Selected work, More work, Recognition, Experience, Colophon, Contact). Sections with no content hide, and the numbers close up.
+- **Running head** in the header that names the chapter you're reading, plus a full-screen **Menu** index (native `<dialog>`: focus trap and Esc built in)
+- **Project plates**: each app as "Pl. 01" with a phone figure, crop marks and a "Role · result · stack" fold-out
+- **More work** index rows that expand in place; a **Recognition** list for awards, talks and certifications
+- **Colophon** with live stats measured in the visitor's browser (frame rate, bytes transferred, page-ready time, theme)
 - One-click copy-email with a toast; dark / light theme with a circular reveal
-- Accessible: semantic landmarks, skip link, keyboard focus styles, keyboard-navigable tabs, respects "reduce motion"
-- **All content in typed data files** — no component edits needed
+- Accessible: semantic landmarks, skip link, keyboard focus styles, respects "reduce motion"
+- **All content in typed data files**: no component edits needed
 
 ## 🚀 Getting started
 
@@ -36,7 +36,7 @@ All content lives in two files. Search them for `TODO` to find every placeholder
 
 | File | What's in it |
 | --- | --- |
-| [`src/content/resume.ts`](src/content/resume.ts) | Profile, stats, socials, tech stack, experience, education |
+| [`src/content/resume.ts`](src/content/resume.ts) | Profile, stats, socials, intro `film` beats, principles (`highlights`), tech stack, `moreWork` rows, `recognition`, experience, education, certifications |
 | [`src/content/projects.ts`](src/content/projects.ts) | Your apps: platforms, store links, metrics, features, engineering highlights, media |
 
 Both are type-checked against [`src/types/resume.ts`](src/types/resume.ts), so a typo or missing field fails the build instead of shipping a broken page. Sections with empty lists hide automatically.
@@ -51,7 +51,7 @@ Until then, each app shows a placeholder screen in its `brandColor`.
 
 ### Drafts and TODO slots
 
-- Projects with `draft: true` appear in `npm run dev` (with a "Draft" badge) but are **left out of production builds**, so template apps never reach the live site. Delete the flag once the data is real.
+- Projects, `moreWork` rows, `recognition` entries and certifications with `draft: true` appear in `npm run dev` (with a "Draft" badge) but are **left out of production builds**, so placeholder data never reaches the live site. Delete the flag once the data is real. A section whose entries are all drafts disappears from the build, and the chapter numbers close up.
 - While running `npm run dev`, empty spots (metrics, highlights, screenshots) show dashed **TODO** boxes. They never render in production.
 
 ### Other tweaks
@@ -59,7 +59,7 @@ Until then, each app shows a placeholder screen in its `brandColor`.
 - **CV download:** put your PDF at `public/cv.pdf` and set `cvPath: "/cv.pdf"` in the profile.
 - **Colors:** the "Deep Navy × Liquid Glass" tokens sit at the top of [`src/app/globals.css`](src/app/globals.css), for light (`:root`) and dark (`.dark`). `--accent` is the single action color, `--grad-1…3` the signature gradient (iOS → Flutter → Android), `--ios` / `--android` / `--flutter` / `--tooling` the platform colors, and the `--glass-*` / `--lens*` tokens shape the glass material.
 - **Default theme:** first-time visitors get dark (Deep Navy). Change `DEFAULT_THEME` in [`src/lib/theme.ts`](src/lib/theme.ts) to `"light"` or `"system"` (follow the OS).
-- **Fonts:** swap them in [`src/app/layout.tsx`](src/app/layout.tsx).
+- **Fonts:** Geist for text, Geist Mono for labels, Instrument Serif (italic) for the editorial accents. Swap them in [`src/app/layout.tsx`](src/app/layout.tsx).
 - **Favicon:** replace `src/app/favicon.ico`.
 
 ## 🗂️ Project structure

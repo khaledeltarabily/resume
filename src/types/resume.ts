@@ -179,6 +179,46 @@ export interface Certification {
   issuer: string;
   year: number;
   url?: string;
+  /** Dev-only placeholder, left out of production builds. */
+  draft?: boolean;
+}
+
+/* ---------- Editorial layout ---------- */
+
+/** One beat of the scroll-driven intro "film" at the top of the page. */
+export interface FilmScene {
+  /** One word, e.g. "Sketch". Shown in the progress rail. */
+  label: string;
+  title: string;
+  body: string;
+  /** Shown as a dot-separated row under the text. */
+  tags: readonly string[];
+}
+
+/** A smaller piece of work listed in the "More work" index. */
+export interface IndexEntry {
+  year: number;
+  /** Client or company, e.g. "Freelance" or "Acme Inc." */
+  client: string;
+  name: string;
+  /** One line shown on the collapsed row. */
+  tagline: string;
+  whatIDid: string;
+  result?: string;
+  stack: readonly string[];
+  url?: string;
+  /** Dev-only placeholder, left out of production builds. */
+  draft?: boolean;
+}
+
+/** An award, store feature, talk or press mention. */
+export interface Recognition {
+  name: string;
+  detail: string;
+  year: number;
+  url?: string;
+  /** Dev-only placeholder, left out of production builds. */
+  draft?: boolean;
 }
 
 export interface Resume {
@@ -186,8 +226,11 @@ export interface Resume {
   socials: readonly SocialLink[];
   stats: readonly Stat[];
   highlights: readonly Highlight[];
+  film: readonly FilmScene[];
   stack: readonly StackCategory[];
   projects: readonly MobileProject[];
+  moreWork: readonly IndexEntry[];
+  recognition: readonly Recognition[];
   experience: readonly Experience[];
   education: readonly Education[];
   certifications: readonly Certification[];

@@ -11,6 +11,27 @@ function toDate(value: YearMonth): Date {
   return new Date(Date.UTC(year!, month! - 1));
 }
 
+/** The year part of a `YYYY-MM` date. */
+export function yearOf(value: YearMonth): number {
+  return Number(value.split("-")[0]);
+}
+
+/**
+ * Editorial year range: "2023 — now", "2021 — 22", or "2020" when a range
+ * starts and ends in the same year.
+ */
+export function formatYearRange(start: number, end?: number): string {
+  if (end === undefined) return `${start} — now`;
+  if (end === start) return String(start);
+  const sameCentury = Math.floor(start / 100) === Math.floor(end / 100);
+  return `${start} — ${sameCentury ? String(end).slice(-2) : end}`;
+}
+
+/** "01", "02", … — the numbering used for sections, plates and figures. */
+export function pad2(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
 /** "Mar 2023 — Present" */
 export function formatPeriod(start: YearMonth, end?: YearMonth): string {
   const from = monthFormatter.format(toDate(start));
