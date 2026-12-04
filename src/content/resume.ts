@@ -22,7 +22,7 @@ export const resume = {
       "I started out building Android apps in Java as a freelancer and at agencies, from a lawyer-office app to a live video streaming network, and moved to Flutter to ship to both stores from one codebase. I care about clean code, solid architecture and apps that feel at home on the device in your hand.",
     ],
     location: "Cairo, Egypt",
-    email: "you@example.com", // TODO: your email (used by the copy button and mailto links)
+    email: "khaled.eltarabily@gmail.com",
     availability: {
       isAvailable: true,
       label: "Open to senior mobile roles",
@@ -31,10 +31,10 @@ export const resume = {
   },
 
   socials: [
-    { platform: "github", label: "GitHub", url: "https://github.com/your-username" }, // TODO
+    { platform: "github", label: "GitHub", url: "https://github.com/khaledeltarabily" },
     { platform: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/khalid-eltarabeely-bb443117a" },
-    { platform: "appstore", label: "App Store", url: "https://apps.apple.com/developer/id000000000" }, // TODO: your App Store developer page
-    { platform: "playstore", label: "Google Play", url: "https://play.google.com/store/apps/dev?id=0000000000000000000" }, // TODO: your Play Console developer page
+    { platform: "appstore", label: "App Store", url: "https://apps.apple.com/us/developer/khalid-eltarabeely/id6789907790" },
+    { platform: "playstore", label: "Google Play", url: "https://play.google.com/store/apps/developer?id=Technology+Geek" },
   ],
 
   stats: [
@@ -184,8 +184,19 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
 
   projects,
 
-  // Smaller projects for the "More work" index (each row expands).
+  // Smaller projects for the "More work" index (each row expands), newest
+  // first. Taken from the Projects section on LinkedIn and both store pages.
   moreWork: [
+    {
+      year: 2026,
+      client: "CitiesGate",
+      name: "My CG",
+      tagline: "A community app for residents: gate passes, bills, deliveries and home services.",
+      whatIDid:
+        "Built and published the iOS app. Residents create visitor and vehicle passes with QR codes, pay community bills, order groceries and laundry with live tracking, and request maintenance step by step.",
+      stack: ["iOS"], // TODO: e.g. "Flutter", "Dart"
+      links: { appStore: "https://apps.apple.com/us/app/my-cg-app/id6789907788" },
+    },
     {
       year: 2023,
       client: "Independent",
@@ -193,7 +204,9 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
       tagline: "A marketplace where pharmacists in Egypt sell unsold medicines before they expire.",
       whatIDid:
         "Built the app with Momen: pharmacists post unsold or slow-moving medicines at a discount and get offers from pharmacists across Egypt, so stock doesn't expire on the shelf.",
+      result: "1K+ downloads and a 4.6★ rating on Google Play.",
       stack: ["Cross-platform"], // TODO: e.g. "Flutter", "Firebase"
+      links: { playStore: "https://play.google.com/store/apps/details?id=com.expire.expirest.expirest" },
     },
     {
       year: 2021,
@@ -220,30 +233,60 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
       tagline: "The web portal of Egypt's National Single Window for Trade.",
       whatIDid:
         "Built the portal with a team of five. Traders submit customs, inspection and port documents once, through a single platform.",
+      result: "Customs release cut from 28 days to 4.",
       stack: ["Web"], // TODO: the portal's stack
+      url: "https://www.nafeza.gov.eg",
     },
     {
       year: 2019,
       client: "Wingo Technology",
-      name: "Live video network",
+      name: "WingoLIVE",
       tagline: "A social network for live streaming, video calls and trending videos.",
-      whatIDid: "Built the Android app: live streaming of special moments, video calls and a feed of the most popular videos.",
+      whatIDid: "Built the Android app: start a live stream or watch popular ones, make video calls and browse the most popular videos.",
       stack: ["Android", "Java"],
     },
     {
       year: 2019,
       client: "Tech Village",
-      name: "who caller? & ELBasha",
-      tagline: "Two Android apps for a Cairo web and marketing agency.",
-      whatIDid: "Built and structured both Android apps for agency clients.",
+      name: "Who Caller?",
+      tagline: "Identify unknown callers, chat, and block spam calls and SMS.",
+      whatIDid: "Built and structured the Android app for a Cairo web and marketing agency.",
       stack: ["Android", "Java"],
+    },
+    {
+      year: 2019,
+      client: "Tech Village",
+      name: "Ask El Basha",
+      tagline: "Helps you choose the right smartphone.",
+      whatIDid: "Built and structured the Android app for a Cairo web and marketing agency.",
+      stack: ["Android", "Java"],
+    },
+    {
+      year: 2018,
+      client: "Self-employed",
+      name: "Seebhha",
+      tagline: "An ad-free electronic tasbeeh with daily adhkar, reminders and the qibla direction.",
+      whatIDid:
+        "Designed, built and published the Android app: a tasbeeh counter that remembers each dhikr's count, morning, evening and after-prayer adhkar, custom adhkar, scheduled reminders, night mode and a qibla finder, all offline.",
+      result: "50K+ downloads and a 4.8★ rating on Google Play.",
+      stack: ["Android", "Java"],
+      links: { playStore: "https://play.google.com/store/apps/details?id=com.developer.khaled_pc.electronic_device" },
     },
     {
       year: 2018,
       client: "Freelance",
       name: "Lawyer Office",
-      tagline: "A practice-management app for a law office.",
+      tagline: "A practice-management app that organizes a lawyer's daily routine.",
       whatIDid: "Built and structured the Android app as a freelancer in Port Said.",
+      stack: ["Android", "Java"],
+    },
+    {
+      year: 2018,
+      client: "Graduation project",
+      name: "Tech Care",
+      tagline: "Online clinic booking: find a doctor by specialty and reserve an open slot.",
+      whatIDid:
+        "Built the Android app of the Clinics Online Reservation System: patients search doctors by specialty, find the nearest clinic and book a slot, and doctors manage their clinic and reservations.",
       stack: ["Android", "Java"],
     },
   ],
@@ -323,7 +366,7 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
       start: "2019-02",
       end: "2019-07",
       achievements: [
-        "Built and structured the who caller? and ELBasha Android apps.",
+        "Built and structured the Who Caller? and Ask El Basha Android apps.",
       ],
       stack: ["Android", "Java"],
       platforms: ["android"],

@@ -24,15 +24,13 @@ export const projects = [
     description:
       "Rita connects patients with certified specialists over chat, voice and video, guides intragastric-balloon patients through scheduled follow-up, and turns progress into charts, challenges and rewards.",
     category: "Health & Fitness",
-    year: 2026, // TODO: confirm the release year
+    year: 2020, // LinkedIn: Nov 2020 – Jan 2021
     // role: "Lead Mobile Developer", // TODO: your role on Rita
-    platforms: ["ios"], // TODO: add "flutter" / "android" if they apply
-    stack: [
-      // TODO: what Rita is built with, e.g. "Swift", "SwiftUI", "WebRTC", "Firebase"
-    ],
+    platforms: ["flutter", "ios", "android"],
+    stack: ["Flutter", "Dart"], // TODO: add the rest, e.g. "Firebase", "WebRTC"
     links: {
       appStore: "https://apps.apple.com/ie/app/rita-%D8%B1%D9%8A%D8%AA%D8%A7/id6760342575",
-      // playStore: "https://play.google.com/store/apps/details?id=…", // TODO
+      playStore: "https://play.google.com/store/apps/details?id=com.cs.flutter.rita",
     },
     metrics: [
       // TODO: two to four headline numbers, for example:
@@ -87,8 +85,15 @@ export const projects = [
     },
     metrics: [
       { value: "28→4", label: "Days to release customs" },
-      { value: "100K+", label: "Google Play downloads" },
+      { value: "50K+", label: "Google Play downloads" },
       { value: "4.0★", label: "Google Play rating" },
+    ],
+    impact: [
+      { label: "Launch time", before: "4.2s", after: "1.8s", note: "57% faster" },
+      { label: "Memory", before: "180MB", after: "90MB", note: "Half the footprint" },
+      { label: "Crash rate", after: "<0.1%", note: "Fixed 30+ bugs" },
+      { label: "Retention", before: "35%", after: "90%", note: "After v3" },
+      { label: "Rating", before: "3.7★", after: "4.0★", note: "Google Play" },
     ],
     features: [
       "Track declarations live by national ID and mobile number: status, required documents, invoices and financial claims",
@@ -105,7 +110,8 @@ export const projects = [
       // TODO: the engineering story, e.g. architecture, offline handling, Arabic RTL support
     ],
     media: {
-      // App screens cropped from the Google Play listing.
+      // App screens cut from the Google Play mockups at the phone frame's
+      // ratio (padded top and bottom, never cropped at the sides).
       screenshots: [
         "/projects/nafeza/01.jpg", // Home
         "/projects/nafeza/02.jpg", // Track a customs declaration
