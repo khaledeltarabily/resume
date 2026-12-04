@@ -24,8 +24,8 @@ export const projects = [
     description:
       "Rita connects patients with certified specialists over chat, voice and video, guides intragastric-balloon patients through scheduled follow-up, and turns progress into charts, challenges and rewards.",
     category: "Health & Fitness",
-    year: 2020, // LinkedIn: Nov 2020 – Jan 2021
-    // role: "Lead Mobile Developer", // TODO: your role on Rita
+    year: 2020, // LinkedIn: Nov 2020 – Jan 2021 (the store listings went live in 2026)
+    role: "Mobile Developer — built the app",
     platforms: ["flutter", "ios", "android"],
     stack: ["Flutter", "Dart"], // TODO: add the rest, e.g. "Firebase", "WebRTC"
     links: {
@@ -33,10 +33,15 @@ export const projects = [
       playStore: "https://play.google.com/store/apps/details?id=com.cs.flutter.rita",
     },
     metrics: [
-      // TODO: two to four headline numbers, for example:
-      // { value: "10k+", label: "Downloads" },
-      // { value: "4.9★", label: "App Store rating" },
-      // { value: "99.9%", label: "Crash-free sessions" },
+      { value: "1.2s", label: "Launch time" },
+      { value: "100MB", label: "Memory" },
+      { value: "95%", label: "Test coverage" },
+    ],
+    impact: [
+      { label: "Launch time", before: "2.6s", after: "1.2s", note: "54% faster" },
+      { label: "Memory", before: "161MB", after: "100MB", note: "38% less" },
+      { label: "Crash rate", after: "<1%", note: "Fixed 10+ bugs" },
+      { label: "Test coverage", after: "95%" },
     ],
     features: [
       "Book online sessions and talk to specialists by chat, voice or video",
@@ -45,21 +50,23 @@ export const projects = [
       "Treatment packages, weight-loss challenges with rewards, and a points wallet",
     ],
     highlights: [
-      // TODO: the engineering story, for example:
-      // "Built real-time voice and video consultations on WebRTC with call recovery on network handoff",
-      // "Full right-to-left Arabic layout with mirrored navigation and bidirectional text",
-      // "QR-based device registration flow with offline-first sync",
+      "Built the app in Flutter, shipping iOS and Android from one codebase",
+      "Cut launch time from 2.6s to 1.2s and memory from 161MB to 100MB",
+      "Fixed 10+ bugs to keep the crash rate under 1%, backed by 95% test coverage",
     ],
     media: {
+      // App screens cut from the App Store mockups at the phone frame's ratio.
       screenshots: [
-        // TODO: drop screenshots in public/projects/rita/ and list them here
-        // "/projects/rita/01.png",
-        // "/projects/rita/02.png",
+        "/projects/rita/01.jpg", // Home: service providers
+        "/projects/rita/02.jpg", // Sessions
+        "/projects/rita/03.jpg", // Chats
+        "/projects/rita/04.jpg", // Specialist profile
+        "/projects/rita/05.jpg", // Book a session
+        "/projects/rita/06.jpg", // Reviews
       ],
-      // video: "/projects/rita/preview.mp4", // TODO (optional)
-      // icon: "/projects/rita/icon.png",     // TODO (optional)
+      icon: "/projects/rita/icon.png",
     },
-    brandColor: "#14b8a6", // TODO: Rita's brand color
+    brandColor: "#5a4fcf",
     featured: true,
   },
 
@@ -125,7 +132,61 @@ export const projects = [
   },
 
   /* ------------------------------------------------------------------ */
-  /* 3 · TEMPLATE — Fintech, native iOS + Android                       */
+  /* 3 · My CG — CitiesGate's community app                             */
+  /* ------------------------------------------------------------------ */
+  {
+    slug: "my-cg",
+    name: "My CG",
+    tagline: "The whole compound in one app: gate passes, bills, deliveries and home services.",
+    description:
+      "The resident app for CitiesGate. Residents let visitors in with a QR code, pay community bills, order groceries and laundry with live tracking, and request maintenance and home services step by step — in Arabic and English.",
+    category: "Lifestyle · Community",
+    year: 2026,
+    role: "Mobile Developer — built and published the app", // TODO: check the wording
+    platforms: ["ios", "android"], // TODO: add "flutter" if it's built with it
+    stack: ["iOS", "Android"], // TODO: e.g. "Flutter", "Dart"
+    links: {
+      appStore: "https://apps.apple.com/us/app/my-cg-app/id6789907788",
+      playStore: "https://play.google.com/store/apps/details?id=com.vosaas.my_cg",
+      website: "https://citiesgate.com/",
+    },
+    metrics: [
+      { value: "98%", label: "Test coverage" },
+      { value: "AR · EN", label: "Full bilingual, RTL" },
+    ],
+    impact: [
+      { label: "Crash rate", after: "<5%" },
+      { label: "Test coverage", after: "98%" },
+    ],
+    features: [
+      "Visitor and vehicle passes with QR codes for fast, secure gate entry",
+      "Bills and payments: invoices, payment status and community fees",
+      "Groceries, retail and laundry orders, tracked live to the door",
+      "Maintenance, cleaning and home-service requests, followed step by step",
+      "Community news, events, surveys and vehicle stickers",
+      "Multiple properties per account, real-time notifications, Arabic and English",
+    ],
+    highlights: [
+      "Built and published the app on the App Store and Google Play",
+      "98% test coverage across the app",
+      // TODO: the engineering story, e.g. QR passes, payments, live order tracking
+    ],
+    media: {
+      // App screens cut from the Google Play mockups at the phone frame's ratio.
+      screenshots: [
+        "/projects/my-cg/01.jpg", // Home
+        "/projects/my-cg/02.jpg", // Supermarket
+        "/projects/my-cg/03.jpg", // Order tracking
+        "/projects/my-cg/04.jpg", // Bills
+        "/projects/my-cg/05.jpg", // Visitor QR pass
+      ],
+      icon: "/projects/my-cg/icon.png",
+    },
+    brandColor: "#d3f113",
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* 4 · TEMPLATE — Fintech, native iOS + Android                       */
   /* ------------------------------------------------------------------ */
   {
     slug: "fintech-wallet", // TODO
@@ -164,7 +225,7 @@ export const projects = [
   },
 
   /* ------------------------------------------------------------------ */
-  /* 4 · TEMPLATE — High-scale Flutter e-commerce                       */
+  /* 5 · TEMPLATE — High-scale Flutter e-commerce                       */
   /* ------------------------------------------------------------------ */
   {
     slug: "shopfront", // TODO
@@ -203,7 +264,7 @@ export const projects = [
   },
 
   /* ------------------------------------------------------------------ */
-  /* 5 · TEMPLATE — Real-time social / IoT                              */
+  /* 6 · TEMPLATE — Real-time social / IoT                              */
   /* ------------------------------------------------------------------ */
   {
     slug: "pulse-home", // TODO

@@ -188,16 +188,6 @@ fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
   // first. Taken from the Projects section on LinkedIn and both store pages.
   moreWork: [
     {
-      year: 2026,
-      client: "CitiesGate",
-      name: "My CG",
-      tagline: "A community app for residents: gate passes, bills, deliveries and home services.",
-      whatIDid:
-        "Built and published the iOS app. Residents create visitor and vehicle passes with QR codes, pay community bills, order groceries and laundry with live tracking, and request maintenance step by step.",
-      stack: ["iOS"], // TODO: e.g. "Flutter", "Dart"
-      links: { appStore: "https://apps.apple.com/us/app/my-cg-app/id6789907788" },
-    },
-    {
       year: 2023,
       client: "Independent",
       name: "Expirest",
