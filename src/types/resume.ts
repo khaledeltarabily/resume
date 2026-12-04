@@ -112,6 +112,18 @@ export interface ProjectMetric {
   label: string;
 }
 
+/**
+ * A before → after number for the project's details, e.g.
+ * `{ label: "Launch time", before: "4.2s", after: "1.8s", note: "57% faster" }`.
+ * Leave out `before` for a number that stands on its own.
+ */
+export interface ImpactStat {
+  label: string;
+  before?: string;
+  after: string;
+  note?: string;
+}
+
 export interface ProjectMedia {
   /**
    * Screenshots inside `/public`, e.g. `/projects/rita/01.png`.
@@ -150,6 +162,8 @@ export interface MobileProject {
   links: StoreLinks;
   /** Headline numbers, e.g. `{ value: "4.8★", label: "App Store rating" }`. */
   metrics: readonly ProjectMetric[];
+  /** Before → after numbers shown under "Impact" in the details. */
+  impact?: readonly ImpactStat[];
   /** What the app does, in product terms. */
   features: readonly string[];
   /** What was hard and how you solved it, in engineering terms. */
@@ -207,6 +221,8 @@ export interface IndexEntry {
   result?: string;
   stack: readonly string[];
   url?: string;
+  /** Store pages, shown as buttons when the row is open. */
+  links?: StoreLinks;
   /** Dev-only placeholder, left out of production builds. */
   draft?: boolean;
 }

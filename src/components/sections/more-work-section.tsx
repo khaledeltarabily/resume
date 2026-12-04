@@ -4,6 +4,7 @@ import { DotList } from "@/components/ui/dot-list";
 import { DraftBadge } from "@/components/ui/draft-badge";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
+import { StoreButtons } from "@/components/ui/store-buttons";
 import { SECTION_IDS } from "@/config/navigation";
 import { pad2 } from "@/lib/date";
 import type { IndexEntry } from "@/types/resume";
@@ -48,6 +49,9 @@ export function MoreWorkSection({ number, entries }: { number: string; entries: 
                       <DotList items={entry.stack} className="font-medium text-fg" />
                     </Detail>
                   </dl>
+                  {entry.links && (
+                    <StoreButtons links={entry.links} appName={entry.name} className="sm:col-[2/-1]" />
+                  )}
                   {entry.url && (
                     <a
                       href={entry.url}

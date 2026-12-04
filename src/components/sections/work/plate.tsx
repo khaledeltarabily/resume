@@ -7,7 +7,8 @@ import { DraftBadge } from "@/components/ui/draft-badge";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { PLATFORMS } from "@/config/platforms";
 import { pad2 } from "@/lib/date";
-import type { MobileProject } from "@/types/resume";
+import type { ImpactStat, MobileProject } from "@/types/resume";
+import { ScreenGallery } from "./screen-gallery";
 
 /** Anchor id for a project's plate; the menu links to it. */
 export const plateId = (slug: string) => `plate-${slug}`;
@@ -18,11 +19,13 @@ export const plateId = (slug: string) => `plate-${slug}`;
  * "+" so the page stays scannable.
  */
 export function Plate({ project, index }: { project: MobileProject; index: number }) {
-  const { slug, name, localizedName, year, category, role, tagline, description, features, highlights, metrics, stack } =
+  const { slug, name, localizedName, year, category, role, tagline, description, features, highlights, metrics, impact, stack } =
     project;
   const id = plateId(slug);
   const platforms = project.platforms.map((platform) => PLATFORMS[platform].label).join(" · ");
   const hasMedia = project.media.screenshots.length > 0 || Boolean(project.media.video);
+  const showGallery = !project.media.video && project.media.screenshots.length > 1;
+  const phoneClassName = "relative w-[min(16rem,72%)] sm:w-[min(15rem,64%)]";
 
   return (
     <article
@@ -92,6 +95,11 @@ export function Plate({ project, index }: { project: MobileProject; index: numbe
                   <DevNote>Two to four headline numbers (`metrics`).</DevNote>
                 )}
               </Detail>
+              {impact && impact.length > 0 && (
+                <Detail title="Impact" className="sm:col-span-2">
+                  <ImpactList stats={impact} />
+                </Detail>
+              )}
               <Detail title="What I did" className="sm:col-span-2">
                 {highlights.length > 0 ? (
                   <ul className="space-y-2">
@@ -127,16 +135,50 @@ export function Plate({ project, index }: { project: MobileProject; index: numbe
             aria-hidden
             className="absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_45%,color-mix(in_oklab,var(--brand)_30%,transparent),transparent)]"
           />
-          <DeviceFrame className="relative w-[min(15rem,64%)]">
-            <AppScreen project={project} playVideo />
-          </DeviceFrame>
+          {showGallery ? (
+            <ScreenGallery name={name} screenshots={project.media.screenshots} className={phoneClassName} />
+          ) : (
+            <DeviceFrame className={phoneClassName}>
+              <AppScreen project={project} playVideo />
+            </DeviceFrame>
+          )}
           <figcaption className="relative text-center font-mono text-[11px] text-subtle">
             Fig. {pad2(index + 1)} — {name} on {platforms}
+            {showGallery && ` · ${pad2(project.media.screenshots.length)} screens, swipe`}
             {!hasMedia && " · placeholder screen"}
           </figcaption>
         </figure>
       </div>
     </article>
+  );
+}
+
+/** Before → after numbers, one row each, with a short note on the right. */
+function ImpactList({ stats }: { stats: readonly ImpactStat[] }) {
+  return (
+    <dl className="divide-y divide-dashed divide-fg/10 border-y border-dashed border-fg/10">
+      {stats.map((stat) => (
+        <div
+          key={stat.label}
+          className="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-4 gap-y-0.5 py-3 sm:grid-cols-[8rem_1fr_auto]"
+        >
+          <dt className="font-mono text-[11px] tracking-[0.14em] text-subtle uppercase">{stat.label}</dt>
+          <dd className="text-base font-semibold tracking-tight text-fg tabular-nums">
+            {stat.before && (
+              <>
+                <span className="font-normal text-muted">{stat.before}</span>
+                <span aria-hidden className="mx-2 text-accent">
+                  →
+                </span>
+                <span className="sr-only"> to </span>
+              </>
+            )}
+            {stat.after}
+          </dd>
+          {stat.note && <dd className="col-start-2 text-xs text-subtle sm:col-start-auto sm:text-right">{stat.note}</dd>}
+        </div>
+      ))}
+    </dl>
   );
 }
 
